@@ -10,7 +10,7 @@ class UserFactory extends Factory
 {
     protected $model = User::class;
 
-    public function definition()
+    public function definition(): array
     {
         return [
             'email' => $this->faker->email,
@@ -27,17 +27,17 @@ class UserFactory extends Factory
         ];
     }
 
-    public function admin()
+    public function admin(): UserFactory
     {
         return $this->state(['permission' => 1]);
     }
 
-    public function superAdmin()
+    public function superAdmin(): UserFactory
     {
         return $this->state(['permission' => 2]);
     }
 
-    public function banned()
+    public function banned(): UserFactory
     {
         return $this->state(['permission' => -1]);
     }

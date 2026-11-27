@@ -22,7 +22,7 @@ class PlayerController extends Controller
     public function __construct()
     {
         $this->middleware(function (Request $request, $next) {
-            /** @var Player */
+            /** @var Player $player */
             $player = $request->route('player');
             if ($player->user->isNot($request->user())) {
                 return json(trans('admin.players.no-permission'), 1)

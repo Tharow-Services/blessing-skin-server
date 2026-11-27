@@ -59,7 +59,7 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token'];
 
-    protected $searchStringColumns = [
+    protected array $searchStringColumns = [
         'uid',
         'email' => ['searchable' => true],
         'nickname' => ['searchable' => true],
@@ -75,7 +75,7 @@ class User extends Authenticatable
         return $this->permission >= static::ADMIN;
     }
 
-    public function closet()
+    public function closet(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(Texture::class, 'user_closet')->withPivot('item_name');
     }
@@ -87,7 +87,7 @@ class User extends Authenticatable
         return $player ? $player->name : '';
     }
 
-    public function setPlayerNameAttribute($value)
+    public function setPlayerNameAttribute($value): void
     {
         $player = $this->players->first();
         if ($player) {
@@ -96,7 +96,7 @@ class User extends Authenticatable
         }
     }
 
-    public function delete()
+    public function delete(): ?bool
     {
         Player::where('uid', $this->uid)->delete();
 
