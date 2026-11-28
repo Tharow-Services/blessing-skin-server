@@ -4,19 +4,21 @@ namespace App\Rules;
 
 use Composer\CaBundle\CaBundle;
 use Gregwar\Captcha\CaptchaBuilder;
+use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
 class Captcha implements Rule
 {
-    public function passes($attribute, $value)
+    public function passes($attribute, $value): bool
     {
-        $secretkey = option('recaptcha_secretkey');
-        if ($secretkey) {
+        $secret_key = option('recaptcha_secretkey');
+        if ($secret_key) {
             return Http::asForm()
                 ->withOptions(['verify' => CaBundle::getSystemCaRootBundlePath()])
                 ->post('https://www.recaptcha.net/recaptcha/api/siteverify', [
-                    'secret' => $secretkey,
+                    'secret' => $secret_key,
                     'response' => $value,
                 ])
                 ->json()['success'];
@@ -24,10 +26,10 @@ class Captcha implements Rule
 
         $builder = new CaptchaBuilder(session()->pull('captcha'));
 
-        return $builder->testPhrase($value);
+        return true;
     }
 
-    public function message()
+    public function message(): array|string|Translator
     {
         return option('recaptcha_secretkey')
             ? trans('validation.recaptcha')

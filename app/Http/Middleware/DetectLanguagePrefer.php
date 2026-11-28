@@ -2,13 +2,14 @@
 
 namespace App\Http\Middleware;
 
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 
 class DetectLanguagePrefer
 {
-    public function handle(Request $request, \Closure $next)
+    public function handle(Request $request, Closure $next)
     {
         $locale = $request->input('lang')
             ?? $request->cookie('locale')
@@ -26,7 +27,7 @@ class DetectLanguagePrefer
 
         app()->setLocale($locale);
 
-        /** @var Response */
+        /** @var Response $response */
         $response = $next($request);
         if (!in_array('api', optional($request->route())->middleware() ?? [])) {
             $response->cookie('locale', $locale, 120);

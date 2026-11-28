@@ -1,9 +1,9 @@
 {
-  "name": "bs-community/blessing-skin-server",
+  "name": "tharow-services/blessing-skin-renewed",
   "description": "A web application brings your custom skins back in offline Minecraft servers.",
   "license": "MIT",
   "require": {
-    "php": "^8.1",
+    "php": "^8.4",
     "ext-ctype": "*",
     "ext-gd": "*",
     "ext-imagick": "*",
@@ -14,46 +14,47 @@
     "ext-tokenizer": "*",
     "ext-xml": "*",
     "ext-zip": "*",
-    "blessing/filter": "^1.0",
-    "blessing/rejection": "^1.0",
-    "blessing/texture-renderer": "^0.2",
-    "composer/ca-bundle": "^1.2",
-    "composer/semver": "^3.2",
-    "doctrine/dbal": "^3.0",
+    "composer/ca-bundle": "^1.6",
+    "composer/semver": "^3.6",
+    "doctrine/dbal": "^4.0",
     "doctrine/inflector": "^2.0",
-    "gregwar/captcha": "1.*",
+    "gregwar/captcha": "2.*",
     "guzzlehttp/guzzle": "^7.0",
-    "intervention/image": "^2.7",
-    "laravel/framework": "^10.0",
-    "laravel/passport": "^11.0",
-    "lorisleiva/laravel-search-string": "^1.0",
-    "nesbot/carbon": "^2.0",
-    "nunomaduro/collision": "^7.0",
+    "intervention/image": "^4.4",
+    "laravel/framework": "^13.0",
+    "laravel/passport": "^13.12",
+    "nesbot/carbon": "^3.0",
+    "nunomaduro/collision": "8.9.6",
+    "nunomaduro/termwind": "^2.0",
     "nuwave/lighthouse": "^6.74",
     "rcrowe/twigbridge": "^0.14",
     "spatie/laravel-ignition": "^2.0",
     "spatie/laravel-translation-loader": "^2.7",
-    "symfony/process": "^6.0",
-    "symfony/yaml": "^5.0",
+    "symfony/process": "^7.0",
+    "symfony/yaml": "^8.0",
     "twig/twig": "^3.0",
-    "vectorface/whip": "^0.4.0"
+    "vectorface/whip": "^0.5.0"
   },
   "require-dev": {
-    "barryvdh/laravel-debugbar": "^3.5",
-    "barryvdh/laravel-ide-helper": "^2.10",
-    "fakerphp/faker": "^1.13",
-    "friendsofphp/php-cs-fixer": "^3.13",
+    "barryvdh/laravel-debugbar": "^4.4",
+    "barryvdh/laravel-ide-helper": "^3.8",
+    "fakerphp/faker": "^1.24",
+    "friendsofphp/php-cs-fixer": "^3.0",
     "laravel/browser-kit-testing": "^7.0",
-    "laravel/tinker": "^2.4",
+    "laravel/tinker": "^3.2",
     "mockery/mockery": "^1.4",
-    "phpunit/phpunit": "^10.0",
+    "phpunit/phpunit": "^13.0",
     "symfony/css-selector": "^6.2",
-    "symfony/dom-crawler": "^6.2"
+    "symfony/dom-crawler": "^6.2",
+    "hiqdev/hoa-compiler": "^1.0.1",
+    "sanmai/hoa-protocol": "^1.17"
   },
   "autoload": {
     "psr-4": {
       "App\\": "app/",
-      "Database\\Factories\\": "database/factories/"
+      "Database\\Factories\\": "database/factories/",
+      "Blessing\\": "src/Blessing",
+      "Lorisleiva\\LaravelSearchString\\": "src/Lorisleiva"
     },
     "files": [
       "app/helpers.php"
@@ -74,10 +75,17 @@
   "config": {
     "optimize-autoloader": true,
     "preferred-install": "dist",
-    "sort-packages": true
+    "sort-packages": true,
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
   },
   "extra": {
     "laravel": {
+      "providers": [
+        "Lorisleiva\\LaravelSearchString\\ServiceProvider",
+        "Blessing\\FilterServiceProvider"
+      ],
       "dont-discover": [
         "laravel/socialite"
       ]
