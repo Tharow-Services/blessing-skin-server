@@ -26,6 +26,7 @@ export default {
     register: () => '/auth/register' as const,
     reset: (uid: number) => `/auth/reset/${uid}`,
     verify: (uid: number) => `/auth/verify/${uid}`,
+    mtls_status: () => '/.well-known/mtls-status' as const,
   },
   skinlib: {
     home: () => '/skinlib' as const,

@@ -1,0 +1,90 @@
+title = 'Tharow Manuals'
+description = 'English Documention for primary chinese software writen by Theray Tharow published by Tharow Services'
+
+[themeConfig]
+repo = 'Tharow-Services/Tharow-Docs'
+repoLabel = 'GitHub'
+docsBranch = 'main'
+docsDir = 'src'
+editLinks = false
+evergreen = true
+
+[[themeConfig.nav]]
+text = 'Blessing Skin Plugin'
+link = '/bs-plugin/'
+[[themeConfig.nav]]
+text = 'Blessing Skin Server'
+link = '/bs-server/'
+[[themeConfig.nav]]
+text = 'Blessing Skin Server Web Api'
+link = '/bs-webapi/'
+[[themeConfig.nav]]
+text = 'Blessing Skin Yggdrasil'
+link = '/bs-authlib/'
+
+[themeConfig.sidebar]
+'/bs-server/' = [
+  'setup',
+  'faq',
+  'report',
+  'mod',
+  'env',
+  'build',
+  'versions',
+  'upgrade-guide',
+  'change-log',
+  'ui-text',
+  'update-sources',
+  'cdn',
+  'oauth',
+  'flarum',
+  'artisan-cli',
+  'web-cli',
+  'search-syntax',
+  'css-js',
+  'bench',
+  'v5-release-note',
+]
+'/bs-plugin/' = [
+  'scaffold',
+  'structure',
+  'information',
+  'bootstrap',
+  'view',
+  'route',
+  'i18n',
+  'option',
+  'form',
+  'helpers',
+  'models',
+  'auth',
+  'lifecycle',
+  'database',
+  'frontend-global',
+  'backend-event',
+  'frontend-event',
+  'fetch',
+  'dependency',
+  'conflicts',
+  'composer',
+  'providers',
+  'migration',
+]
+'/bs-authlib/' = [
+  'introduction',
+  'setup',
+  'authlib-injector',
+  'troubleshooting',
+  'migration',
+]
+'/bs-webapi/' = [
+  'basis',
+  'oauth',
+  'auth',
+  'user',
+  'players',
+  'closet',
+  'avatars-and-previews',
+  'admin',
+]
+

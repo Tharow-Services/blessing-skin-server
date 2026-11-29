@@ -36,7 +36,7 @@ return [
 
     'guards' => [
         'web' => [
-            'driver' => 'session',
+            'driver' => 'mtls-session',
             'provider' => 'users',
         ],
 

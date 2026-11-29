@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Guards\MtlsSessionGuard;
+use App\Models\User;
 use App\Services;
+use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\URL;
@@ -22,6 +25,36 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrap();
 
         $this->configureUrlGenerator($request);
+//        Auth::viaRequest('mtls', $this->mtlsAuthenticate(...));
+        Auth::extend('mtls-session', $this->mtls(...));
+    }
+
+    /**
+     * Allow use of ssl certificates for authentication.
+     */
+    protected function mtls (mixed $app, string $name, array $config)
+    {
+        $provider = Auth::createUserProvider($config['provider']);
+
+        $guard = new MtlsSessionGuard(
+            $name,
+            $provider,
+            $app['session.store'],
+            $app['request']
+        );
+
+        // Required for remember-me cookies and event dispatching
+        if (method_exists($guard, 'setCookieJar')) {
+            $guard->setCookieJar($app['cookie']);
+        }
+        if (method_exists($guard, 'setDispatcher')) {
+            $guard->setDispatcher($app['events']);
+        }
+        if (method_exists($guard, 'setRequest')) {
+            $guard->setRequest($app->refresh('request', $guard, 'setRequest'));
+        }
+
+        return $guard;
     }
 
     /**

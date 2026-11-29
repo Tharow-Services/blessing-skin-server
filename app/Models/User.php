@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasPassword;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
@@ -75,7 +76,7 @@ class User extends Authenticatable
         return $this->permission >= static::ADMIN;
     }
 
-    public function closet(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    public function closet(): BelongsToMany
     {
         return $this->belongsToMany(Texture::class, 'user_closet')->withPivot('item_name');
     }

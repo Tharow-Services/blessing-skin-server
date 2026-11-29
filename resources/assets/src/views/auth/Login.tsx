@@ -57,6 +57,15 @@ const Login: React.FC = () => {
     event.preventDefault()
     setIsPending(true)
 
+    const mtls = await fetch.get(urls.auth.mtls_status())
+
+    if (mtls.statusCode === 200) {
+      setIdentification('certificate')
+      setPassword('certificate')
+      setRemember(false)
+      setHasTooManyFails(false)
+    }
+
     const response = await fetch.post<Response>(urls.auth.login(), {
       identification,
       password,
@@ -77,13 +86,13 @@ const Login: React.FC = () => {
         if (recaptcha) {
           // no need to notify if using invisible recaptcha
           if (!invisibleRecaptcha) {
-            showModal({
+            await showModal({
               mode: 'alert',
               text: t('auth.tooManyFails.recaptcha'),
             })
           }
         } else {
-          showModal({
+          await showModal({
             mode: 'alert',
             text: t('auth.tooManyFails.captcha'),
           })
@@ -97,7 +106,6 @@ const Login: React.FC = () => {
       <EmailSuggestion
         type="text"
         placeholder={t('auth.identification')}
-        required
         autoFocus
         value={identification}
         onChange={setIdentification}
@@ -110,7 +118,6 @@ const Login: React.FC = () => {
           autoComplete="current-password"
           value={password}
           onChange={handlePasswordChange}
-          required
         />
         <div className="input-group-append">
           <div className="input-group-text">
