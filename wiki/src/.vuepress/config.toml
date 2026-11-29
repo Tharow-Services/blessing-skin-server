@@ -1,11 +1,11 @@
-title = 'Tharow Manuals'
-description = 'English Documention for primary chinese software writen by Theray Tharow published by Tharow Services'
+title = 'Blessing Skin Handbook'
+description = 'Blessing Skin Server Handbook and Documentation'
 
 [themeConfig]
-repo = 'Tharow-Services/Tharow-Docs'
+repo = 'Tharow-Services/blessing-skin-server'
 repoLabel = 'GitHub'
-docsBranch = 'main'
-docsDir = 'src'
+docsBranch = 'drc'
+docsDir = 'wiki/src'
 editLinks = false
 evergreen = true
 
@@ -18,6 +18,9 @@ link = '/bs-server/'
 [[themeConfig.nav]]
 text = 'Web Api'
 link = '/bs-webapi/'
+[[themeConfig.nav]]
+text = 'Authlib'
+link = '/bs-authlib/'
 [[themeConfig.nav]]
 text = 'Plugins'
 link = '/plugins/'
