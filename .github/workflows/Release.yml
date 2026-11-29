@@ -25,6 +25,6 @@ jobs:
         with:
           immutableCreate: true
           tag: ${{ github.ref }}
-          bodyFile: ./wiki/src/changelog/${{ github.ref }}.md
+          generateReleaseNotes: true
           artifacts: ./blessing-skin-server-${{ steps.get_version.outputs.VERSION }}.zip
           prerelease: ${{ contains(github.ref, 'alpha') || contains(github.ref, 'beta') || contains(github.ref, 'rc') }}
