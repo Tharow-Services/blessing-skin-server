@@ -4,3 +4,4 @@ dist/
 yarn.lock
 .pnp.cjs
 .pnp.loader.mjs
+.yarn
