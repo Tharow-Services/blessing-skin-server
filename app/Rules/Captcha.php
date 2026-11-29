@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Http;
 
 class Captcha implements Rule
 {
+    /**
+     * @throws ConnectionException
+     */
     public function passes($attribute, $value): bool
     {
         $secret_key = option('recaptcha_secretkey');
@@ -26,7 +29,7 @@ class Captcha implements Rule
 
         $builder = new CaptchaBuilder(session()->pull('captcha'));
 
-        return true;
+        return $builder->testPhrase($value);
     }
 
     public function message(): array|string|Translator
