@@ -2,16 +2,17 @@
 
 namespace Blessing;
 
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class Filter
 {
-    protected $listeners = [];
+    protected array $listeners = [];
 
     /** @var Container */
-    protected $container;
+    protected Container $container;
 
     public function __construct(Container $container)
     {
@@ -23,9 +24,9 @@ class Filter
      *
      * @param string $hook     the hook to be listened
      * @param mixed  $filter   filter handler
-     * @param int    $priority Priority for this filter. Higher value is with higher priority.
+     * @param int $priority Priority for this filter. Higher value is with higher priority.
      */
-    public function add(string $hook, $filter, $priority = 20): void
+    public function add(string $hook, mixed $filter, int $priority = 20): void
     {
         if (!isset($this->listeners[$hook])) {
             $this->listeners[$hook] = new Collection();
@@ -41,10 +42,11 @@ class Filter
      * Apply a hook with initial value and additional arguments.
      *
      * @param string $hook hook name
-     * @param mixed  $init initial value
-     * @param array  $args additional arguments
+     * @param mixed $init initial value
+     * @param array $args additional arguments
+     * @throws BindingResolutionException
      */
-    public function apply(string $hook, $init, $args = [])
+    public function apply(string $hook, mixed $init, array $args = [])
     {
         $listeners = $this->getListeners($hook);
         if ($listeners->isNotEmpty()) {

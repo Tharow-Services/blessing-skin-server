@@ -9,7 +9,9 @@ use Blessing\Minecraft;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Exceptions\InvalidArgumentException;
+use Intervention\Image\ImageManager;
 
 class TextureControllerTest extends TestCase
 {
@@ -42,12 +44,17 @@ class TextureControllerTest extends TestCase
             ])->assertHeader('Last-Modified');
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function testPreviewByHash()
     {
+
         $disk = Storage::fake('textures');
         $this->mock(Minecraft::class, function ($mock) {
-            $mock->shouldReceive('renderSkin')->andReturn(Image::canvas(1, 1));
-            $mock->shouldReceive('renderCape')->andReturn(Image::canvas(1, 1));
+            $imgMgr = ImageManager::usingDriver(new Driver());
+            $mock->shouldReceive('renderSkin')->andReturn($imgMgr->createImage(1, 1));
+            $mock->shouldReceive('renderCape')->andReturn($imgMgr->createImage(1, 1));
         });
 
         $skin = Texture::factory()->create();
@@ -61,8 +68,9 @@ class TextureControllerTest extends TestCase
         $disk = Storage::fake('textures');
 
         $this->mock(Minecraft::class, function ($mock) {
-            $mock->shouldReceive('renderSkin')->andReturn(Image::canvas(1, 1));
-            $mock->shouldReceive('renderCape')->andReturn(Image::canvas(1, 1));
+            $imgMgr = ImageManager::usingDriver(new Driver());
+            $mock->shouldReceive('renderSkin')->andReturn($imgMgr->createImage(1, 1));
+            $mock->shouldReceive('renderCape')->andReturn($imgMgr->createImage(1, 1));
         });
 
         $skin = Texture::factory()->create();
@@ -119,8 +127,12 @@ class TextureControllerTest extends TestCase
             ->assertHeader('Content-Type', 'image/png');
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function testAvatarByPlayer()
     {
+        $imgMgr = ImageManager::usingDriver(new Driver());
         $disk = Storage::fake('textures');
 
         $this->get(route('avatar.player', ['name' => 'abc']))->assertNotFound();
@@ -130,8 +142,8 @@ class TextureControllerTest extends TestCase
             ->assertSuccessful()
             ->assertHeader('Content-Type', 'image/webp');
 
-        $this->mock(Minecraft::class, function ($mock) {
-            $mock->shouldReceive('render2dAvatar')->andReturn(Image::canvas(1, 1));
+        $this->mock(Minecraft::class, function ($mock) use ($imgMgr) {
+            $mock->shouldReceive('render2dAvatar')->andReturn($imgMgr->createImage(1, 1));
         });
         $texture = Texture::factory()->create();
         $disk->put($texture->hash, '');
@@ -148,7 +160,7 @@ class TextureControllerTest extends TestCase
         ]))->assertSuccessful()
             ->assertHeader('Content-Type', 'image/png')
             ->getContent();
-        $image = Image::make($image);
+        $image = $imgMgr->decode($image);
         $this->assertEquals(100, $image->width());
         $this->assertEquals(100, $image->height());
 
@@ -157,13 +169,17 @@ class TextureControllerTest extends TestCase
             'size' => 50,
             'png' => true,
         ]))->getContent();
-        $image = Image::make($image);
+        $image = $imgMgr->decode($image);
         $this->assertEquals(50, $image->width());
         $this->assertEquals(50, $image->height());
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function testAvatarByUser()
     {
+        $imgMgr = ImageManager::usingDriver(new Driver());
         $disk = Storage::fake('textures');
 
         $this->get(route('avatar.user', ['uid' => 0]))
@@ -175,8 +191,8 @@ class TextureControllerTest extends TestCase
             ->assertSuccessful()
             ->assertHeader('Content-Type', 'image/webp');
 
-        $this->mock(Minecraft::class, function ($mock) {
-            $mock->shouldReceive('render2dAvatar')->andReturn(Image::canvas(1, 1));
+        $this->mock(Minecraft::class, function ($mock) use ($imgMgr) {
+            $mock->shouldReceive('render2dAvatar')->andReturn($imgMgr->createImage(1, 1));
         });
         $texture = Texture::factory()->create();
         $disk->put($texture->hash, '');
@@ -191,7 +207,7 @@ class TextureControllerTest extends TestCase
             ->assertSuccessful()
             ->assertHeader('Content-Type', 'image/png')
             ->getContent();
-        $image = Image::make($image);
+        $image = $imgMgr->decode($image);
         $this->assertEquals(100, $image->width());
         $this->assertEquals(100, $image->height());
 
@@ -200,7 +216,7 @@ class TextureControllerTest extends TestCase
             'size' => 50,
             'png' => true,
         ]))->getContent();
-        $image = Image::make($image);
+        $image = $imgMgr->decode($image);
         $this->assertEquals(50, $image->width());
         $this->assertEquals(50, $image->height());
     }
@@ -209,8 +225,9 @@ class TextureControllerTest extends TestCase
     {
         $disk = Storage::fake('textures');
         $this->mock(Minecraft::class, function ($mock) {
-            $mock->shouldReceive('render2dAvatar')->andReturn(Image::canvas(1, 1));
-            $mock->shouldReceive('render3dAvatar')->andReturn(Image::canvas(1, 1));
+            $imgMgr = ImageManager::usingDriver(new Driver());
+            $mock->shouldReceive('render2dAvatar')->andReturn($imgMgr->createImage(1, 1));
+            $mock->shouldReceive('render3dAvatar')->andReturn($imgMgr->createImage(1, 1));
         });
 
         $texture = Texture::factory()->create();
@@ -220,8 +237,12 @@ class TextureControllerTest extends TestCase
             ->assertHeader('Content-Type', 'image/webp');
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function testAvatarByTexture()
     {
+        $imgMgr = ImageManager::usingDriver(new Driver());
         $disk = Storage::fake('textures');
 
         $cape = Texture::factory()->cape()->create();
@@ -235,7 +256,7 @@ class TextureControllerTest extends TestCase
             ->assertSuccessful()
             ->assertHeader('Content-Type', 'image/png')
             ->getContent();
-        $image = Image::make($image);
+        $image = $imgMgr->decode($image);
         $this->assertEquals(100, $image->width());
         $this->assertEquals(100, $image->height());
 
@@ -244,9 +265,9 @@ class TextureControllerTest extends TestCase
             ->assertSuccessful()
             ->assertHeader('Content-Type', 'image/webp');
 
-        $this->mock(Minecraft::class, function ($mock) {
-            $mock->shouldReceive('render2dAvatar')->andReturn(Image::canvas(1, 1));
-            $mock->shouldReceive('render3dAvatar')->andReturn(Image::canvas(1, 1));
+        $this->mock(Minecraft::class, function ($mock) use ($imgMgr) {
+            $mock->shouldReceive('render2dAvatar')->andReturn($imgMgr->createImage(1, 1));
+            $mock->shouldReceive('render3dAvatar')->andReturn($imgMgr->createImage(1, 1));
         });
         $disk->put($texture->hash, '');
         $this->get(route('avatar.texture', ['tid' => $texture->tid]))
@@ -257,7 +278,7 @@ class TextureControllerTest extends TestCase
         $this->get(route('avatar.texture', ['tid' => $texture->tid, 'png' => true]))
             ->assertSuccessful()
             ->assertHeader('Content-Type', 'image/png');
-        $image = Image::make($image);
+        $image = $imgMgr->decode($image);
         $this->assertEquals(100, $image->width());
         $this->assertEquals(100, $image->height());
         $this->assertTrue(Cache::has('avatar-2d-t'.$texture->tid.'-s100-png'));
@@ -267,7 +288,7 @@ class TextureControllerTest extends TestCase
             'size' => 50,
             'png' => true,
         ]))->getContent();
-        $image = Image::make($image);
+        $image = $imgMgr->decode($image);
         $this->assertEquals(50, $image->width());
         $this->assertEquals(50, $image->height());
         $this->assertTrue(Cache::has('avatar-2d-t'.$texture->tid.'-s50-png'));

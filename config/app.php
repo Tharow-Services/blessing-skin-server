@@ -192,6 +192,7 @@ return [
         App\Providers\PluginServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\ViewServiceProvider::class,
+        Blessing\FilterServiceProvider::class,
     ])->toArray(),
 
     /*

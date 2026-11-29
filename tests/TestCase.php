@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Services\Translations\JavaScript;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Artisan;
@@ -11,7 +12,7 @@ class TestCase extends \Illuminate\Foundation\Testing\TestCase
     /**
      * The base URL to use while testing the application.
      */
-    protected $baseUrl = 'http://localhost';
+    protected string $baseUrl = 'http://localhost';
 
     public function createApplication(): Application
     {
@@ -31,6 +32,6 @@ class TestCase extends \Illuminate\Foundation\Testing\TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->spy(\App\Services\Translations\JavaScript::class);
+        $this->spy(JavaScript::class);
     }
 }

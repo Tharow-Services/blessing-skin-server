@@ -10,10 +10,18 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
+use Intervention\Image\Exceptions\InvalidArgumentException;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Interfaces\ImageManagerInterface;
 
 class TextureController extends Controller
 {
+    private ImageManagerInterface $imgMgr;
+
+    /**
+     * @throws InvalidArgumentException
+     */
     public function __construct()
     {
         $this->middleware('cache.headers:public;max_age='.option('cache_expire_time'))
@@ -28,6 +36,7 @@ class TextureController extends Controller
                 'avatarByUser',
                 'avatarByTexture',
             ]);
+        $this->imgMgr = ImageManager::usingDriver(new GdDriver());
     }
 
     public function json($player)
@@ -58,7 +67,7 @@ class TextureController extends Controller
 
         $height = (int) $request->query('height', 200);
         $now = Carbon::now();
-        $response = Cache::remember(
+        return Cache::remember(
             'preview-t'.$tid."-$format",
             option('enable_preview_cache') ? $now->addYear() : $now->addMinute(),
             function () use ($minecraft, $disk, $texture, $hash, $height, $usePNG) {
@@ -71,14 +80,14 @@ class TextureController extends Controller
 
                 $lastModified = $disk->lastModified($hash);
 
-                // TODO: refactor
-                return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make($image)
-                    ->response($usePNG ? 'png' : 'webp', 100)
-                    ->setLastModified(Carbon::createFromTimestamp($lastModified));
+                $image = $this->imgMgr->decode($image)->encodeUsingFileExtension($usePNG ? 'png' : 'webp');
+
+                return response($image->toString(), 200, ['Content-Type' => $image->mediaType()])->setLastModified(Carbon::createFromTimestamp($lastModified));
+//                return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make($image)
+//                    ->response($usePNG ? 'png' : 'webp', 100)
+//                    ->setLastModified(Carbon::createFromTimestamp($lastModified));
             }
         );
-
-        return $response;
     }
 
     public function raw($tid)
@@ -136,7 +145,7 @@ class TextureController extends Controller
     protected function avatar(Minecraft $minecraft, Request $request, ?Texture $texture)
     {
         if (!empty($texture) && $texture->type !== 'steve' && $texture->type !== 'alex') {
-            return abort(422);
+            abort(422);
         }
 
         $size = (int) $request->query('size', 100);
@@ -146,15 +155,16 @@ class TextureController extends Controller
 
         $disk = Storage::disk('textures');
         if (is_null($texture) || $disk->missing($texture->hash)) {
-            // TODO: refactor
-            return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make(resource_path("misc/textures/avatar$mode.png"))
+            $image = $this->imgMgr->decode(resource_path("misc/textures/avatar$mode.png"))
                 ->resize($size, $size)
-                ->response($usePNG ? 'png' : 'webp', 100);
+                ->encodeUsingFileExtension($usePNG ? 'png' : 'webp');
+
+            return response($image->toString(), 200, ['Content-Type' => $image->mediaType()]);
         }
 
         $hash = $texture->hash;
         $now = Carbon::now();
-        $response = Cache::remember(
+        return Cache::remember(
             'avatar-'.$mode.'-t'.$texture->tid.'-s'.$size."-$format",
             option('enable_avatar_cache') ? $now->addYear() : $now->addMinute(),
             function () use ($minecraft, $disk, $hash, $size, $mode, $usePNG) {
@@ -166,15 +176,12 @@ class TextureController extends Controller
                 }
 
                 $lastModified = Carbon::createFromTimestamp($disk->lastModified($hash));
-
-                // TODO: refactor
-                return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make($image)
+                $image = $this->imgMgr->decode(resource_path("misc/textures/avatar$mode.png"))
                     ->resize($size, $size)
-                    ->response($usePNG ? 'png' : 'webp', 100)
-                    ->setLastModified($lastModified);
+                    ->encodeUsingFileExtension($usePNG ? 'png' : 'webp');
+
+                return response($image->toString(), 200, ['Content-Type' => $image->mediaType()])->setLastModified($lastModified);
             }
         );
-
-        return $response;
     }
 }

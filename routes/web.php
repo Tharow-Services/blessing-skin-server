@@ -2,6 +2,7 @@
 
 use App\Http\Middleware;
 use Illuminate\Support\Facades\Route;
+use Laravel\Passport\ClientRepository;
 
 /*
 |--------------------------------------------------------------------------
@@ -212,4 +213,12 @@ Route::prefix('setup')->name('setup.')->group(function () {
 
 Route::prefix('.well-known')->group(function () {
     Route::redirect('change-password', '/user/profile');
+});
+
+Route::prefix('oauth')->name('oauth.')->group(function () {
+    Route::middleware('verified')->group(function () {
+        Route::post('clients', 'OAuthController@createOAuthClient')->name('create-oauth-client');
+        Route::get('clients', 'OAuthController@getOAuthClient')->name('get-oauth-client');
+        Route::delete('clients/{clientId}', 'OAuthController@deleteOAuthClient')->name('delete-oauth-client');
+    });
 });

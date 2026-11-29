@@ -10,7 +10,7 @@ class Filter extends BaseFilter
 {
     protected $applied = [];
 
-    public function apply(string $hook, $init, $args = [])
+    public function apply(string $hook, mixed $init, array $args = [])
     {
         if (!Arr::has($this->applied, $hook)) {
             $this->applied[$hook] = [];

@@ -6,6 +6,7 @@ use App\Models\Texture;
 use App\Models\User;
 use Blessing\Filter;
 use Blessing\Rejection;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Filesystem\FilesystemAdapter;
@@ -15,7 +16,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Drivers\Imagick\Driver as ImagickDriver;
+use Intervention\Image\Drivers\Imagick\Encoders\PngEncoder;
+use Intervention\Image\Exceptions\DriverException;
+use Intervention\Image\Exceptions\ImageDecoderException;
+use Intervention\Image\Exceptions\InvalidArgumentException;
+use Intervention\Image\ImageManager;
+use League\CommonMark\Exception\CommonMarkException;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 
 class SkinlibController extends Controller
@@ -23,9 +30,9 @@ class SkinlibController extends Controller
     public function __construct()
     {
         $this->middleware(function (Request $request, $next) {
-            /** @var User */
+            /** @var User $user */
             $user = $request->user();
-            /** @var Texture */
+            /** @var Texture $texture */
             $texture = $request->route('texture');
 
             if ($texture->uploader != $user->uid && !$user->isAdmin()) {
@@ -37,9 +44,9 @@ class SkinlibController extends Controller
         })->only(['rename', 'privacy', 'type', 'delete']);
 
         $this->middleware(function (Request $request, $next) {
-            /** @var User */
+            /** @var User $user */
             $user = $request->user();
-            /** @var Texture */
+            /** @var Texture $texture */
             $texture = $request->route('texture');
 
             if (!$texture->public) {
@@ -94,11 +101,14 @@ class SkinlibController extends Controller
             ->paginate(20);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function show(Filter $filter, Texture $texture)
     {
-        /** @var User */
+        /** @var User $user */
         $user = Auth::user();
-        /** @var FilesystemAdapter */
+        /** @var FilesystemAdapter $disk */
         $disk = Storage::disk('textures');
 
         if ($disk->missing($texture->hash)) {
@@ -151,6 +161,10 @@ class SkinlibController extends Controller
         return $texture;
     }
 
+    /**
+     * @throws BindingResolutionException
+     * @throws CommonMarkException
+     */
     public function upload(Filter $filter)
     {
         $grid = [
@@ -183,10 +197,14 @@ class SkinlibController extends Controller
                 'scorePrivate' => (int) option('private_score_per_storage'),
                 'closetItemCost' => (int) option('score_per_closet_item'),
                 'award' => (int) option('score_award_per_texture'),
-                'contentPolicy' => $converter->convertToHtml(option_localized('content_policy'))->getContent(),
+                'contentPolicy' => $converter->convert(option_localized('content_policy'))->getContent(),
             ]);
     }
 
+    /**
+     * @throws BindingResolutionException
+     * @throws InvalidArgumentException
+     */
     public function handleUpload(
         Request $request,
         Filter $filter,
@@ -207,7 +225,7 @@ class SkinlibController extends Controller
             'public' => 'required|boolean',
         ]);
 
-        /** @var UploadedFile */
+        /** @var UploadedFile $file */
         $file = $filter->apply('uploaded_texture_file', $file);
 
         $name = $data['name'];
@@ -264,19 +282,19 @@ class SkinlibController extends Controller
             }
         }
 
-        $image = Image::make($file);
-        $imagick = $image->getCore();
-        $imagick->setOption('png:compression-filter', '0');
-        $imagick->setOption('png:compression-level', '9');
-        $imagick->setOption('png:compression-strategy', '0');
-        $imagick->setOption('png:exclude-chunk', 'all');
-        $imagick->stripImage();
-        $sanitized = $image->encode('png')->getEncoded();
-
-        $hash = hash('sha256', $image->encoded);
+        $imageManager = ImageManager::usingDriver(new ImagickDriver());
+        $image = $imageManager->decode($file);
+        //TODO update png:compression options
+        //$imagick = $image->core();
+        //$imagick->setOption('png:compression-filter', '0');
+        //$imagick->setOption('png:compression-level', '9');
+        //$imagick->setOption('png:compression-strategy', '0');
+        //$imagick->setOption('png:exclude-chunk', 'all');
+        $sanitized = $image->encode(new PngEncoder())->toBase64();
+        $hash = hash('sha256', $sanitized, false);
         $hash = $filter->apply('uploaded_texture_hash', $hash, [$image]);
 
-        /** @var User */
+        /** @var User $user */
         $user = Auth::user();
 
         $duplicated = Texture::where('hash', $hash)
@@ -317,7 +335,7 @@ class SkinlibController extends Controller
         $texture->likes = 1;
         $texture->save();
 
-        /** @var FilesystemAdapter */
+        /** @var FilesystemAdapter $disk */
         $disk = Storage::disk('textures');
         if ($disk->missing($hash)) {
             $disk->put($hash, $sanitized);
@@ -334,6 +352,9 @@ class SkinlibController extends Controller
         ]);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function delete(Texture $texture, Dispatcher $dispatcher, Filter $filter)
     {
         $can = $filter->apply('can_delete_texture', true, [$texture]);
@@ -355,6 +376,9 @@ class SkinlibController extends Controller
         return json(trans('skinlib.delete.success'), 0);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function privacy(Texture $texture, Dispatcher $dispatcher, Filter $filter)
     {
         $can = $filter->apply('can_update_texture_privacy', true, [$texture]);
@@ -402,6 +426,9 @@ class SkinlibController extends Controller
         return json($message, 0);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function rename(
         Request $request,
         Dispatcher $dispatcher,
@@ -432,6 +459,9 @@ class SkinlibController extends Controller
         return json(trans('skinlib.rename.success', ['name' => $name]), 0);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function type(
         Request $request,
         Dispatcher $dispatcher,

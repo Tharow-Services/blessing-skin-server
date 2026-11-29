@@ -230,7 +230,7 @@ class SkinlibControllerTest extends TestCase
     public function testHandleUpload()
     {
         Event::fake();
-        /** @var FilesystemAdapter */
+        /** @var FilesystemAdapter $disk */
         $disk = Storage::fake('textures');
         $filter = Fakes\Filter::fake();
         $user = User::factory()->create();

@@ -26,7 +26,7 @@ class AuthControllerTest extends TestCase
     {
         parent::setUp();
         app()->instance(Captcha::class, new class extends Captcha {
-            public function passes($attribute, $value)
+            public function passes($attribute, $value): bool
             {
                 return true;
             }
