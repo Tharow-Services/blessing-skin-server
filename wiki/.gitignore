@@ -1,7 +1,6 @@
 node_modules
 .DS_Store
 dist/
-yarn.lock
 .pnp.cjs
 .pnp.loader.mjs
 .yarn
