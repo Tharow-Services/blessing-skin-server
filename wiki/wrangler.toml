@@ -1,1 +1,2 @@
-pages_build_output_dir = "./src/.vuepress/dist"
+[assets]
+directory = "./src/.vuepress/dist"
