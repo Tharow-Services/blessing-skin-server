@@ -10,17 +10,17 @@ editLinks = false
 evergreen = true
 
 [[themeConfig.nav]]
-text = 'Blessing Skin Plugin'
+text = 'Plugin Api'
 link = '/bs-plugin/'
 [[themeConfig.nav]]
-text = 'Blessing Skin Server'
+text = 'Handbook'
 link = '/bs-server/'
 [[themeConfig.nav]]
-text = 'Blessing Skin Server Web Api'
+text = 'Web Api'
 link = '/bs-webapi/'
 [[themeConfig.nav]]
-text = 'Blessing Skin Yggdrasil'
-link = '/bs-authlib/'
+text = 'Plugins'
+link = '/plugins/'
 
 [themeConfig.sidebar]
 '/bs-server/' = [
@@ -87,4 +87,23 @@ link = '/bs-authlib/'
   'avatars-and-previews',
   'admin',
 ]
-
+'/plugins/' = [
+  'authme-integration',
+  'batch-import',
+  'eruda',
+  'fast-login',
+  'forum-integration',
+  'google-adsense',
+  'insane-profile-cache',
+  'mojang-verification',
+  'oauth-littleskin',
+  'password-algorithm-transition',
+  'purge-azure-global-cdn',
+  'refresh-ali-cdn',
+  'refresh-qcloud-cdn',
+  'textures-aliyun-oss',
+  'textures-qcloud-cos',
+  'textures-qiniu-storage',
+  'yggdrasil-api',
+  'yggdrasil-connect',
+]
