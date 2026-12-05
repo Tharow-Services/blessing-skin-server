@@ -1,4 +1,4 @@
-import { DurableObject } from 'cloudflare:workers'
+import { DurableObject, env } from 'cloudflare:workers'
 
 const PORT = 8000
 const INACTIVITY_TIMEOUT_MS = 2 * 60 * 1000
@@ -41,15 +41,13 @@ export class LaravelAppContainer extends DurableObject<Env> {
 
   private async startAndWaitForPort(): Promise<void> {
     const container = this.ctx.container!
+
     if (!container.running) {
       container.start({
         image: container.images.base,
         instance: 'lite',
         enableInternet: false,
-        env: {
-          MESSAGE: 'I was passed in when the Durable Object started me!',
-          INSTANCE_ID: this.ctx.id.toString(),
-        },
+        env: env,
       })
     }
     this.observeExit()
