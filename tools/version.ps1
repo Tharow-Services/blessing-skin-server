@@ -1,4 +1,3 @@
-#/usr/bin/pwsh
 param (
     # New Blessing Skin version
     [Parameter(Position = 0)]

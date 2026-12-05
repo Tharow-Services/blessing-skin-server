@@ -52,7 +52,7 @@ return [
         ],
 
         'textures' => [
-            'driver' => env('FS_DRIVER', 'local'),
+            'driver' => env('TEXTURE_DRIVER', 'local'),
             'root' => env('TEXTURES_DIR', storage_path('textures')),
         ],
 

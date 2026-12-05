@@ -290,7 +290,7 @@ class SkinlibController extends Controller
         //$imagick->setOption('png:compression-level', '9');
         //$imagick->setOption('png:compression-strategy', '0');
         //$imagick->setOption('png:exclude-chunk', 'all');
-        $sanitized = $image->encode(new PngEncoder())->toBase64();
+        $sanitized = $image->encode(new PngEncoder());
         $hash = hash('sha256', $sanitized, false);
         $hash = $filter->apply('uploaded_texture_hash', $hash, [$image]);
 

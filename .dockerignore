@@ -57,3 +57,4 @@ server.php
 tsconfig.dev.json
 tsconfig.eslint.json
 yarn-error.log
+nginx/
