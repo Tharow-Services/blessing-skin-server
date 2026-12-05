@@ -16,6 +16,14 @@ RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache
 RUN php artisan route:cache \
     && php artisan view:cache
 
+RUN yarn build && \
+    cp resources/assets/src/images/bg.webp public/app/ && \
+    cp resources/assets/src/images/favicon.ico public/app/ && \
+    rm -rf *.config.js *.config.ts tsconfig.* \
+      package.json yarn.lock node_modules/ \
+      resources/assets/ resources/lang resources/misc resources/misc/backgrounds/ \
+      tools/
+
 # RUN php artisan config:cache
 
 COPY .env /app/.env
