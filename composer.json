@@ -18,6 +18,7 @@
     "composer/semver": "^3.6",
     "doctrine/dbal": "^4.0",
     "doctrine/inflector": "^2.0",
+    "erimeilis/laravel-cloudflare-d1": "^1.2",
     "gregwar/captcha": "2.*",
     "guzzlehttp/guzzle": "^7.0",
     "intervention/image": "^4.4",

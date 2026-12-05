@@ -4,7 +4,7 @@
     "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
     "This file is @generated automatically"
   ],
-  "content-hash": "b924ad6ef76e7269ec8cf54349939edd",
+  "content-hash": "245957d44749d8e3ba34d18afdb528b0",
   "packages": [
     {
       "name": "aws/aws-crt-php",
@@ -960,6 +960,70 @@
         }
       ],
       "time": "2026-11-22T16:52:20+00:00"
+    },
+    {
+      "name": "erimeilis/laravel-cloudflare-d1",
+      "version": "1.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/erimeilis/laravel-cloudflare-d1.git",
+        "reference": "c9dd80ecd0b60b8970c934ba72447010a966c526"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/erimeilis/laravel-cloudflare-d1/zipball/c9dd80ecd0b60b8970c934ba72447010a966c526",
+        "reference": "c9dd80ecd0b60b8970c934ba72447010a966c526",
+        "shasum": ""
+      },
+      "require": {
+        "guzzlehttp/guzzle": "^7.8",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "php": "^8.2"
+      },
+      "require-dev": {
+        "larastan/larastan": "^3.0",
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+      },
+      "type": "library",
+      "extra": {
+        "laravel": {
+          "providers": ["EriMeilis\\CloudflareD1\\D1ServiceProvider"]
+        }
+      },
+      "autoload": {
+        "psr-4": {
+          "EriMeilis\\CloudflareD1\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": ["MIT"],
+      "authors": [
+        {
+          "name": "Eri Meilis",
+          "email": "eri@redshoes.pro"
+        }
+      ],
+      "description": "Production-ready Cloudflare D1 database driver for Laravel with full Eloquent support, 20x faster bulk inserts, and complete MySQL migration tooling",
+      "keywords": [
+        "cloudflare",
+        "d1",
+        "database",
+        "database-migration",
+        "edge-database",
+        "eloquent",
+        "laravel",
+        "mysql-migration",
+        "performance",
+        "sqlite"
+      ],
+      "support": {
+        "issues": "https://github.com/erimeilis/laravel-cloudflare-d1/issues",
+        "source": "https://github.com/erimeilis/laravel-cloudflare-d1/tree/v1.2.1"
+      },
+      "time": "2026-05-02T21:53:58+00:00"
     },
     {
       "name": "filp/whoops",
