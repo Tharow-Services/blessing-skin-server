@@ -76,7 +76,7 @@
     "CACHE_STORE": "database",
     "DB_CONNECTION": "pgsql",
     "DB_DATABASE": "blessingskin",
-    "DB_HOST": "srv.tharow.net",
+    "DB_HOST": "198.22.63.133",
     "DB_PORT": "5578",
     "DB_USERNAME": "blessingskin",
     "FILESYSTEM_DRIVER": "s3",
