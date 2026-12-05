@@ -69,7 +69,7 @@ export class LaravelAppContainer extends DurableObject<Env> {
       }
       await scheduler.wait(200)
     }
-    throw new Error(`Container did not become ready on port ${port}`)
+    throw new Error(`Container did not become ready on port ${PORT}`)
   }
 
   private observeExit(): void {
