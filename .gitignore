@@ -33,3 +33,4 @@ frankenphp-worker.php
 .wrangler/
 .dev.vars
 .run
+dist/

@@ -3,7 +3,7 @@
   "name": "blessing-skin-server",
   "main": "./cloudflare-container.ts",
   "build": {
-    "command": "./tools/build.sh",
+    "command": "pwsh ./tools/build.ps1",
     "cwd": "./"
   },
   "compatibility_date": "2025-10-08",
