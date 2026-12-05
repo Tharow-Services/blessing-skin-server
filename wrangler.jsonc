@@ -47,7 +47,8 @@
    */
   "r2_buckets": [
     {
-      "binding": "blessingskin", // <~ valid JavaScript variable name
+      "binding": "blessingskin",
+      // <~ valid JavaScript variable name
       "bucket_name": "blessingskin"
     }
   ],
@@ -57,15 +58,78 @@
    * Note: Use secrets to store sensitive data.
    * https://developers.cloudflare.com/workers/configuration/secrets/
    */
+  // ...
   "vars": {
     "APP_DEBUG": false,
     "APP_ENV": "production",
-    "CACHE_STORE": "database",
+    "APP_NAME": "BlessingSkin",
+    "APP_URL": "https://blessingskin.com/",
+    "AWS_BUCKET": "blessingskin",
+    "AWS_DEFAULT_REGION": "auto",
+    "AWS_ENDPOINT": "https://043421aa75f97a60eed421461de68589.r2.cloudflarestorage.com",
+    "AWS_URL": "https://r2.blessingskin.com",
+    "BCRYPT_ROUNDS": "4",
     "CACHE_DRIVER": "database",
-    "SESSION_DRIVER": "database",
+    "CACHE_STORE": "database",
+    "DB_CONNECTION": "pgsql",
+    "DB_DATABASE": "blessingskin",
+    "DB_HOST": "srv.tharow.net",
+    "DB_PORT": "5578",
+    "DB_USERNAME": "blessingskin",
+    "FILESYSTEM_DRIVER": "s3",
+    "MAIL_ENCRYPTION": "ssl",
+    "MAIL_FROM_ADDRESS": "blessingskin@t-0.cc",
+    "MAIL_FROM_NAME": "Blessing Skin Server",
+    "MAIL_HOST": "smtp.mx.cloudflare.net",
+    "MAIL_MAILER": "smtp",
+    "MAIL_PORT": "465",
+    "MAIL_USERNAME": "api_token",
+    "OCTANE_SERVER": "frankenphp",
+    "PLUGINS_DIR": "plugins",
+    "PLUGINS_URL": "https://wiki.blessingskin.com/plugins.json",
+    "PWD_METHOD": "BCRYPT",
     "QUEUE_CONNECTION": "SYNC",
-    "SESSION_SECURE_COOKIE": true
+    "SESSION_DRIVER": "database",
+    "SESSION_SECURE_COOKIE": true,
+    "TEXTURE_DRIVER": "s3",
+    "TEXTURES_DIR": "textures"
   },
+  // ...
+
+  "previews": {
+    // ...
+    "vars": {
+      "APP_DEBUG": true,
+      "APP_ENV": "testing",
+      "APP_NAME": "BlessingSkin",
+      "APP_URL": "https://blessingskin.com/",
+      "AWS_BUCKET": "blessingskin",
+      "AWS_DEFAULT_REGION": "auto",
+      "AWS_ENDPOINT": "https://043421aa75f97a60eed421461de68589.r2.cloudflarestorage.com",
+      "AWS_URL": "https://r2.blessingskin.com",
+      "BCRYPT_ROUNDS": "4",
+      "DB_CONNECTION": "pgsql",
+      "DB_DATABASE": "blessingskin",
+      "DB_HOST": "srv.tharow.net",
+      "DB_PORT": "5578",
+      "DB_USERNAME": "blessingskin",
+      "FILESYSTEM_DRIVER": "s3",
+      "MAIL_ENCRYPTION": "ssl",
+      "MAIL_FROM_ADDRESS": "{APP_NAME}@t-0.cc\"\nMAIL_FROM_NAME=\"${APP_NAME}",
+      "MAIL_HOST": "smtp.mx.cloudflare.net",
+      "MAIL_MAILER": "smtp",
+      "MAIL_PORT": "465",
+      "MAIL_USERNAME": "api_token",
+      "OCTANE_SERVER": "frankenphp",
+      "PLUGINS_DIR": "plugins",
+      "PLUGINS_URL": "https://wiki.blessingskin.com/plugins.json",
+      "PWD_METHOD": "BCRYPT",
+      "TEXTURES_DIR": "textures",
+      "TEXTURE_DRIVER": "s3"
+    }
+    // ...
+  },
+
   /**
    * Static Assets
    * https://developers.cloudflare.com/workers/static-assets/binding/
