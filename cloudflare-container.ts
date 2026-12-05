@@ -4,15 +4,15 @@ const PORT = 8000
 const INACTIVITY_TIMEOUT_MS = 2 * 60 * 1000
 const POOL_SIZE = 3
 
-interface Env {
+interface Environment {
   MY_CONTAINER: DurableObjectNamespace<LaravelAppContainer>
 }
 
-export class LaravelAppContainer extends DurableObject<Env> {
+export class LaravelAppContainer extends DurableObject<Environment> {
   private starting: Promise<void> | undefined
   private monitoring: Promise<void> | undefined
 
-  constructor(ctx: DurableObjectState, env: Env) {
+  constructor(ctx: DurableObjectState, env: Environment) {
     super(ctx, env)
     const container = ctx.container
     if (container?.running) {
@@ -83,9 +83,14 @@ export class LaravelAppContainer extends DurableObject<Env> {
   }
 }
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, environment: Environment): Promise<Response> {
     const containerRequest = request.clone()
     const id = Math.floor(Math.random() * POOL_SIZE).toString()
-    return env.MY_CONTAINER.getByName(`pool-${id}`).fetch(containerRequest)
+    if (env.APP_ENV === 'production') {
+      return environment.MY_CONTAINER.getByName(`pool-${id}`).fetch(
+        containerRequest,
+      )
+    }
+    return environment.MY_CONTAINER.getByName('preview').fetch(containerRequest)
   },
 }
