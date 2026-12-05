@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "blessing-skin-server",
   "main": "./cloudflare-container.ts",
+  "build": {
+    "command": "./tools/build.sh",
+    "cwd": "./"
+  },
   "compatibility_date": "2025-10-08",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
