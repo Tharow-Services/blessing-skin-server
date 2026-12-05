@@ -63,3 +63,6 @@ nginx/
 .run
 CHANGELOG.md
 LICENSE
+public/app
+public/lang
+public/textures
