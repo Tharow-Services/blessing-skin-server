@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Events\TextureDeleting;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -43,10 +46,10 @@ class Texture extends Model
     ];
 
     protected $dispatchesEvents = [
-        'deleting' => \App\Events\TextureDeleting::class,
+        'deleting' => TextureDeleting::class,
     ];
 
-    public function getModelAttribute()
+    public function getModelAttribute(): string
     {
         // Don't worry about cape...
         return $this->type === 'alex' ? 'slim' : 'default';
@@ -57,17 +60,17 @@ class Texture extends Model
         return $query->where($field, 'LIKE', "%$value%");
     }
 
-    public function owner()
+    public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'uploader');
     }
 
-    public function likers()
+    public function likers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_closet')->withPivot('item_name');
     }
 
-    protected function serializeDate(DateTimeInterface $date)
+    protected function serializeDate(DateTimeInterface $date): string
     {
         return $date->format('Y-m-d H:i:s');
     }

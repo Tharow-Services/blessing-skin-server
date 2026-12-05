@@ -181,7 +181,7 @@ Route::prefix('admin')
             Route::get('data', 'PluginController@getPluginData')->name('data');
 
             Route::view('manage', 'admin.plugins')->name('view');
-            Route::post('manage', 'PluginController@manage')->name('view');
+            Route::post('manage', 'PluginController@manage')->name('manage');
             Route::any('config/{name}', 'PluginController@config')->name('config');
             Route::get('readme/{name}', 'PluginController@readme')->name('readme');
             Route::middleware('role:super-admin')->group(function () {

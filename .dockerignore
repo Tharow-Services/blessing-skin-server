@@ -29,11 +29,9 @@ storage/textures/*
 storage/update_cache/*
 target/
 tests/
-vendor/*
 _ide_helper.php
 .dockerignore
 .editorconfig
-.env
 .env.testing
 .eslintignore
 .eslintrc.yml
@@ -57,3 +55,11 @@ server.php
 tsconfig.dev.json
 tsconfig.eslint.json
 yarn-error.log
+nginx/
+.dev.vars
+.husky/
+.markdownlint.json
+.node-version
+.run
+CHANGELOG.md
+LICENSE

@@ -27,3 +27,9 @@ storage/options.php
 resources/views/overrides
 .DS_Store
 */.DS_Store
+**/caddy
+frankenphp
+frankenphp-worker.php
+.wrangler/
+.dev.vars
+.run
