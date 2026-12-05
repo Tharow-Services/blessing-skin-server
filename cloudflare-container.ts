@@ -57,7 +57,7 @@ export class LaravelAppContainer extends DurableObject<Env> {
     const port = container.getTcpPort(PORT)
     for (let attempt = 0; attempt < 100; attempt++) {
       try {
-        const response = await port.fetch('http://container/health', {
+        const response = await port.fetch('http://container/api/healthcheck', {
           signal: AbortSignal.timeout(1000),
         })
         await response.body?.cancel()
