@@ -90,6 +90,21 @@ return [
         'octane' => [
             'driver' => 'octane',
         ],
+
+        'cloudflare' => [
+            'driver' => 'cloudflare',
+            'account_id' => env('CLOUDFLARE_ACCOUNT_ID'),
+            'namespace_id' => env('CLOUDFLARE_KV_NAMESPACE_ID'),
+            'api_token' => env('CLOUDFLARE_API_TOKEN'),
+            'prefix' => env('CLOUDFLARE_KV_PREFIX', 'laravel:'),
+            'timeout' => 10,
+            'connect_timeout' => 5,
+            'retry' => [
+                'times' => 3,
+                'sleep' => 200,
+            ],
+            //'lock_store' => 'redis', // optional, see "Locks"
+        ],
     ],
 
     /*
