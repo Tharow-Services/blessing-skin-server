@@ -83,9 +83,6 @@ class TextureController extends Controller
                 $image = $this->imgMgr->decode($image)->encodeUsingFileExtension($usePNG ? 'png' : 'webp');
 
                 return response($image->toString(), 200, ['Content-Type' => $image->mediaType()])->setLastModified(Carbon::createFromTimestamp($lastModified));
-//                return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make($image)
-//                    ->response($usePNG ? 'png' : 'webp', 100)
-//                    ->setLastModified(Carbon::createFromTimestamp($lastModified));
             }
         );
     }
@@ -105,7 +102,10 @@ class TextureController extends Controller
         abort_if($disk->missing($hash), 404);
 
         $lastModified = Carbon::createFromTimestamp($disk->lastModified($hash));
-
+        // Redirect to remote storage url if set
+        if (config("filesystems.disks.textures.driver") !== 'local') {
+            return redirect($disk->url($hash));
+        }
         return response($disk->get($hash))
             ->withHeaders([
                 'Content-Type' => 'image/png',

@@ -1,0 +1,146 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blessing-skin-server",
+  "main": "./cloudflare-container.ts",
+  "build": {
+    "command": "bash ./tools/build.sh",
+    "cwd": "./"
+  },
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "containers": [
+    {
+      "class_name": "LaravelAppContainer",
+      "image": "./Dockerfile",
+      "instance_type": "lite",
+      "max_instances": 5
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "LaravelAppContainer",
+        "name": "MY_CONTAINER"
+      }
+    ]
+  },
+  "upload_source_maps": true,
+  "exports": {
+    "LaravelAppContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  /**
+   * Smart Placement
+   * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+   */
+  "placement": {
+    "mode": "targeted",
+    "hostname": "srv.tharow.net"
+  },
+  /**
+   * Bindings
+   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
+   * databases, object storage, AI inference, real-time communication and more.
+   * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+   */
+  "r2_buckets": [
+    {
+      "binding": "blessingskin",
+      // <~ valid JavaScript variable name
+      "bucket_name": "blessingskin"
+    }
+  ],
+  /**
+   * Environment Variables
+   * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+   * Note: Use secrets to store sensitive data.
+   * https://developers.cloudflare.com/workers/configuration/secrets/
+   */
+  // ...
+  "vars": {
+    "APP_DEBUG": false,
+    "APP_ENV": "production",
+    "APP_NAME": "BlessingSkin",
+    "APP_URL": "https://blessingskin.com/",
+    "AWS_BUCKET": "blessingskin",
+    "AWS_DEFAULT_REGION": "auto",
+    "AWS_ENDPOINT": "https://043421aa75f97a60eed421461de68589.r2.cloudflarestorage.com",
+    "AWS_URL": "https://r2.blessingskin.com",
+    "BCRYPT_ROUNDS": "4",
+    "CACHE_DRIVER": "database",
+    "CACHE_STORE": "database",
+    "DB_CONNECTION": "pgsql",
+    "DB_DATABASE": "blessingskin",
+    "DB_HOST": "198.22.63.133",
+    "DB_PORT": "5578",
+    "DB_USERNAME": "blessingskin",
+    "FILESYSTEM_DRIVER": "s3",
+    "MAIL_ENCRYPTION": "ssl",
+    "MAIL_FROM_ADDRESS": "blessingskin@t-0.cc",
+    "MAIL_FROM_NAME": "Blessing Skin Server",
+    "MAIL_HOST": "smtp.mx.cloudflare.net",
+    "MAIL_MAILER": "smtp",
+    "MAIL_PORT": "465",
+    "MAIL_USERNAME": "api_token",
+    "OCTANE_SERVER": "frankenphp",
+    "PLUGINS_DIR": "plugins",
+    "PLUGINS_URL": "https://wiki.blessingskin.com/plugins.json",
+    "PWD_METHOD": "BCRYPT",
+    "QUEUE_CONNECTION": "SYNC",
+    "SESSION_DRIVER": "database",
+    "SESSION_SECURE_COOKIE": true,
+    "TEXTURE_DRIVER": "s3",
+    "TEXTURES_DIR": "textures"
+  },
+  // ...
+
+  "previews": {
+    // ...
+    "vars": {
+      "APP_DEBUG": true,
+      "APP_ENV": "testing",
+      "APP_NAME": "BlessingSkin",
+      "APP_URL": "https://blessingskin.com/",
+      "AWS_BUCKET": "blessingskin",
+      "AWS_DEFAULT_REGION": "auto",
+      "AWS_ENDPOINT": "https://043421aa75f97a60eed421461de68589.r2.cloudflarestorage.com",
+      "AWS_URL": "https://r2.blessingskin.com",
+      "BCRYPT_ROUNDS": "4",
+      "DB_CONNECTION": "pgsql",
+      "DB_DATABASE": "blessingskin",
+      "DB_HOST": "srv.tharow.net",
+      "DB_PORT": "5578",
+      "DB_USERNAME": "blessingskin",
+      "FILESYSTEM_DRIVER": "s3",
+      "MAIL_ENCRYPTION": "ssl",
+      "MAIL_FROM_ADDRESS": "{APP_NAME}@t-0.cc\"\nMAIL_FROM_NAME=\"${APP_NAME}",
+      "MAIL_HOST": "smtp.mx.cloudflare.net",
+      "MAIL_MAILER": "smtp",
+      "MAIL_PORT": "465",
+      "MAIL_USERNAME": "api_token",
+      "OCTANE_SERVER": "frankenphp",
+      "PLUGINS_DIR": "plugins",
+      "PLUGINS_URL": "https://wiki.blessingskin.com/plugins.json",
+      "PWD_METHOD": "BCRYPT",
+      "TEXTURES_DIR": "textures",
+      "TEXTURE_DRIVER": "s3"
+    }
+    // ...
+  },
+
+  /**
+   * Static Assets
+   * https://developers.cloudflare.com/workers/static-assets/binding/
+   */
+  "assets": { "directory": "./public/app", "binding": "ASSETS" }
+  /**
+   * Service Bindings (communicate between multiple Workers)
+   * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
+   */
+  // "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+}

@@ -33,6 +33,22 @@ return [
     */
 
     'connections' => [
+        // Cloudflare D1
+        'cloudflare' => [
+            'driver' => 'd1',
+            'account_id' => env('CLOUDFLARE_ACCOUNT_ID'),
+            'database_id' => env('CLOUDFLARE_D1_DATABASE_ID'),
+            'api_token' => env('CLOUDFLARE_D1_API_TOKEN'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
+        // sqlite file
+        'file' => [
+            'driver' => 'sqlite',
+            'url' => null,
+            'database' => env('DB_DATABASE', storage_path('database.db')),
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DATABASE_URL'),
@@ -90,6 +106,7 @@ return [
             // 'encrypt' => env('DB_ENCRYPT', 'yes'),
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
+
     ],
 
     /*

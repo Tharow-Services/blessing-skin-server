@@ -11,7 +11,7 @@ class PluginDisableCommand extends Command
 
     protected $description = 'Disable a plugin';
 
-    public function handle(PluginManager $plugins)
+    public function handle(PluginManager $plugins): void
     {
         $plugin = $plugins->get($this->argument('name'));
         if ($plugin) {
