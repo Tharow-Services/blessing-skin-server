@@ -2,21 +2,27 @@
 
 namespace Blessing\Renderer;
 
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
+use Intervention\Image\Exceptions\InvalidArgumentException;
 use Intervention\Image\ImageManager;
+use Intervention\Image\Interfaces\ColorInterface;
 
 class TextureUtil
 {
+    /**
+     * @throws InvalidArgumentException
+     */
     public static function isAlex($imageData): bool
     {
-        $manager = new ImageManager(['driver' => 'gd']);
-        $image = $manager->make($imageData);
+        $manager = ImageManager::usingDriver(GdDriver::class );
+        $image = $manager->decode($imageData);
         $width = $image->width();
 
         if ($width === $image->height()) {
             $ratio = $width / 64;
             for ($x = 46 * $ratio; $x < 48 * $ratio; $x += 1) {
                 for ($y = 52 * $ratio; $y < 64 * $ratio; $y += 1) {
-                    if (!static::checkPixel($image->pickColor($x, $y))) {
+                    if (!$image->colorAt($x, $y)->isClear()) {
                         return false;
                     }
                 }
@@ -26,10 +32,5 @@ class TextureUtil
         } else {
             return false;
         }
-    }
-
-    protected static function checkPixel(array $color): bool
-    {
-        return $color[0] === 0 && $color[1] === 0 && $color[2] === 0;
     }
 }

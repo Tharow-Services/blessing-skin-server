@@ -4,12 +4,22 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use AllowDynamicProperties;
+use ArrayAccess;
+use Illuminate\Contracts\Translation\Translator;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
+/**
+ * @property array|ArrayAccess|mixed $name
+ * @property array|ArrayAccess|mixed $version
+ * @property array|ArrayAccess|mixed $title
+ */
+#[AllowDynamicProperties]
 class Plugin
 {
-    public const README_FILES = [
+    public const array README_FILES = [
         'README.md',
         'readme.md',
         'README.MD',
@@ -34,7 +44,7 @@ class Plugin
         return $this->getManifestAttr(Str::snake($name, '-'));
     }
 
-    public function getManifest()
+    public function getManifest(): array
     {
         return $this->manifest;
     }
@@ -81,7 +91,7 @@ class Plugin
         return $this->path."/views/$filename";
     }
 
-    public function getConfigView()
+    public function getConfigView(): ?View
     {
         return $this->hasConfigView()
             ? view()->file($this->getViewPath(Arr::get($this->manifest, 'config', 'config.blade.php')))

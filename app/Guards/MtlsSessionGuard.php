@@ -8,6 +8,8 @@ use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\Auth\Authenticatable;
 
 class MtlsSessionGuard extends SessionGuard {
+    const string MTLS_KEY = 'SSL_CLIENT_VERIFY';
+
     /**
      * Allows user to use both mtls sessions and cookie Sessions
      * @throws Exception
@@ -26,7 +28,7 @@ class MtlsSessionGuard extends SessionGuard {
         }
 
         // Authenticated by MTLS
-        if ($this->request->server('SSL_CLIENT_VERIFY') === 'SUCCESS') {
+        if ($this->request->server(self::MTLS_KEY) === 'SUCCESS') {
             $certificate = openssl_x509_parse($this->request->server('SSL_CLIENT_CERT'));
             $uid = $certificate['subject']['UID'];
             if ($uid==null) {
@@ -36,7 +38,10 @@ class MtlsSessionGuard extends SessionGuard {
             if (is_array($uid)) {
                 $uid = $uid[0];
             }
-            return User::where('uid', $uid)->first();
+            $user = User::findOrFail($uid);
+            $user->setRememberToken(self::MTLS_KEY); //Allows Users to
+            $this->user = $user;
+            return $user;
         }
 
         return null;

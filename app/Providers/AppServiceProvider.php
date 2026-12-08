@@ -25,14 +25,14 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrap();
 
         $this->configureUrlGenerator($request);
-//        Auth::viaRequest('mtls', $this->mtlsAuthenticate(...));
+
         Auth::extend('mtls-session', $this->mtls(...));
     }
 
     /**
      * Allow use of ssl certificates for authentication.
      */
-    protected function mtls (mixed $app, string $name, array $config)
+    protected function mtls(mixed $app, string $name, array $config): MtlsSessionGuard
     {
         $provider = Auth::createUserProvider($config['provider']);
 

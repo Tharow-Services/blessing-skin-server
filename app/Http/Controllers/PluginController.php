@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\PrettyPageException;
 use App\Services\Plugin;
 use App\Services\PluginManager;
 use App\Services\Unzip;
 use Composer\CaBundle\CaBundle;
+use Exception;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use League\CommonMark\Exception\CommonMarkException;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 
 class PluginController extends Controller
@@ -21,29 +25,32 @@ class PluginController extends Controller
             } elseif ($plugin->hasConfigView()) {
                 return $plugin->getConfigView();
             } else {
-                return abort(404, trans('admin.plugins.operations.no-config-notice'));
+                abort(404, trans('admin.plugins.operations.no-config-notice'));
             }
         } else {
-            return abort(404, trans('admin.plugins.operations.no-config-notice'));
+            abort(404, trans('admin.plugins.operations.no-config-notice'));
         }
     }
 
+    /**
+     * @throws CommonMarkException
+     */
     public function readme(PluginManager $plugins, $name)
     {
         $plugin = $plugins->get($name);
         if (empty($plugin)) {
-            return abort(404, trans('admin.plugins.operations.no-readme-notice'));
+            abort(404, trans('admin.plugins.operations.no-readme-notice'));
         }
 
         $readmePath = $plugin->getReadme();
         if (empty($readmePath)) {
-            return abort(404, trans('admin.plugins.operations.no-readme-notice'));
+            abort(404, trans('admin.plugins.operations.no-readme-notice'));
         }
 
         $title = trans($plugin->title);
         $path = $plugin->getPath().'/'.$readmePath;
         $converter = new GithubFlavoredMarkdownConverter();
-        $content = $converter->convertToHtml(file_get_contents($path));
+        $content = $converter->convert(file_get_contents($path));
 
         return view('admin.plugin.readme', compact('content', 'title'));
     }
@@ -57,7 +64,7 @@ class PluginController extends Controller
             // Pass the plugin title through the translator.
             $plugin->title = trans($plugin->title);
 
-            switch ($request->get('action')) {
+            switch ($request->input('action')) {
                 case 'enable':
                     $result = $plugins->enable($name);
 
@@ -88,6 +95,9 @@ class PluginController extends Controller
         }
     }
 
+    /**
+     * @throws PrettyPageException
+     */
     public function getPluginData(PluginManager $plugins)
     {
         return $plugins->all()
@@ -114,7 +124,11 @@ class PluginController extends Controller
         $request->validate(['file' => 'required|file|mimetypes:application/zip']);
 
         $path = $request->file('file')->getPathname();
-        $unzip->extract($path, $manager->getPluginsDirs()->first());
+        try {
+            $unzip->extract($path, $manager->getPluginsDirs()->first());
+        } catch (Exception $e) {
+            abort($e->getCode(), $e->getMessage());
+        }
 
         return json(trans('admin.plugins.market.install-success'), 0);
     }
@@ -124,14 +138,21 @@ class PluginController extends Controller
         $data = $request->validate(['url' => 'required|url']);
 
         $path = tempnam(sys_get_temp_dir(), 'wget-plugin');
-        $response = Http::withOptions([
-            'sink' => $path,
-            'verify' => CaBundle::getSystemCaRootBundlePath(),
-        ])->get($data['url']);
+        try {
+            $response = Http::withOptions([
+                'sink' => $path,
+                'verify' => CaBundle::getSystemCaRootBundlePath(),
+            ])->get($data['url']);
+        } catch (ConnectionException $e) {
+            abort($e->getCode(), $e->getMessage());
+        }
 
         if ($response->ok()) {
-            $unzip->extract($path, $manager->getPluginsDirs()->first());
-
+            try {
+                $unzip->extract($path, $manager->getPluginsDirs()->first());
+            } catch (Exception $e) {
+                abort($e->getCode(), $e->getMessage());
+            }
             return json(trans('admin.plugins.market.install-success'), 0);
         } else {
             return json(trans('admin.download.errors.download', ['error' => $response->status()]), 1);

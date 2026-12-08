@@ -222,3 +222,8 @@ Route::prefix('oauth')->name('oauth.')->group(function () {
         Route::delete('clients/{clientId}', 'OAuthController@deleteOAuthClient')->name('delete-oauth-client');
     });
 });
+
+Route::prefix('news')->name('news.')->group(function () {
+    Route::view('', 'admin.news')->name('view');
+    Route::get('list', 'NewsController@list')->name('list');
+});
