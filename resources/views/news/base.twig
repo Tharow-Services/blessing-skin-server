@@ -20,13 +20,11 @@
                   {{ trans('general.skinlib') }}
                 </a>
               </li>
-              {% if auth_check() %}
                 <li class="nav-item">
-                  <a class="nav-link" href="{{ url('user/closet') }}">
-                    {{ trans('general.my-closet') }}
+                  <a class="nav-link" href="{{ url('news') }}">
+                    {{ trans('general.news') }}
                   </a>
                 </li>
-              {% endif %}
             </ul>
           </div>
 
@@ -34,10 +32,10 @@
             <ul class="nav navbar-nav">
               {% if auth_check() %}
                 <li class="nav-item">
-                  <a class="nav-link" href="{{ url('skinlib/upload') }}">
+                  <a class="nav-link" href="{{ url('news/create') }}">
                     <i class="fas fa-upload" aria-hidden="true"></i>&nbsp;
                     <span class="d-none d-sm-inline">
-                      {{ trans('skinlib.general.upload-new-skin') }}
+                      {{ trans('news.general.create') }}
                     </span>
                   </a>
                 </li>

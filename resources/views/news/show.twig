@@ -1,6 +1,6 @@
-{% extends 'skinlib.base' %}
+{% extends 'news.base' %}
 
-{% block title %}{{ texture.name }}{% endblock %}
+{% block title %}{{ news.name }}{% endblock %}
 
 {% block content %}
   <div class="content-wrapper">
@@ -9,7 +9,7 @@
         <div class="container-fluid">
           <div class="d-flex justify-content-between flex-wrap">
             <div>
-              <h1 class="m-0">{{ trans('skinlib.show.title') }}</h1>
+              <h1 class="m-0">{{ trans('news.show.title') }}</h1>
             </div>
             <div>
               <div class="breadcrumb"></div>

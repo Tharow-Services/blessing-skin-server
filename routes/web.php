@@ -224,6 +224,6 @@ Route::prefix('oauth')->name('oauth.')->group(function () {
 });
 
 Route::prefix('news')->name('news.')->group(function () {
-    Route::view('', 'admin.news')->name('view');
+    Route::view('', 'news.index')->name('news-home');
     Route::get('list', 'NewsController@list')->name('list');
 });
