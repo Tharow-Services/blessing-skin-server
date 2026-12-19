@@ -6,7 +6,6 @@ use App\Enums\NewsType;
 use App\Http\Resources\NewsResource;
 use App\Models\News;
 use Illuminate\Http\Request;
-use function PHPUnit\Framework\isNull;
 
 /**
  *  News Controller
@@ -15,9 +14,8 @@ use function PHPUnit\Framework\isNull;
 class NewsController extends Controller
 {
 
-
-    public function index() {
-        return view('news.index');
+    public function adminNews() {
+        return view('admin.news.news');
     }
 
     public function getNews(NewsType $type)
@@ -38,8 +36,12 @@ class NewsController extends Controller
         $data['user_id'] = $user->uid;
         $news = News::create($data);
         // Auto provision url if none is given
+        // Default of type is general news
         if ($data['url']->isNullOrEmptyString()) {
             $news->url = url('news/' . $news->id);
+        }
+        if ($data['type']->isNullOrEmptyString()) {
+            $news->type = NewsType::General;
         }
         $news->save();
 

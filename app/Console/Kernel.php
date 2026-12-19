@@ -16,5 +16,6 @@ class Kernel extends ConsoleKernel
         Commands\SaltRandomCommand::class,
         Commands\UpdateCommand::class,
         Commands\TextureImportCommand::class,
+        Commands\BsCreateUserCommand::class,
     ];
 }

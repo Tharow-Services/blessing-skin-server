@@ -30,17 +30,6 @@
 
           <div class="navbar-custom-menu">
             <ul class="nav navbar-nav">
-              {% if auth_check() %}
-                <li class="nav-item">
-                  <a class="nav-link" href="{{ url('news/create') }}">
-                    <i class="fas fa-upload" aria-hidden="true"></i>&nbsp;
-                    <span class="d-none d-sm-inline">
-                      {{ trans('news.general.create') }}
-                    </span>
-                  </a>
-                </li>
-                {{ include('shared.notifications') }}
-              {% endif %}
               {{ include('shared.languages') }}
               {% if auth_check() %}
                 {{ include('shared.user-menu') }}
