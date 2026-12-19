@@ -10,6 +10,7 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         KeysCommand::class,
         Commands\BsInstallCommand::class,
+        Commands\BsCreateUserCommand::class,
         Commands\OptionsCacheCommand::class,
         Commands\PluginDisableCommand::class,
         Commands\PluginEnableCommand::class,
