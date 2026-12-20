@@ -27,7 +27,7 @@ export class LaravelAppContainer extends DurableObject<Environment> {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url)
     // Share startup across concurrent requests, including after a failed attempt.
-    this.starting ??= this.startAndWaitForPort(url.hostname).finally(() => {
+    this.starting ??= this.startAndWaitForPort().finally(() => {
       this.starting = undefined
     })
     await this.starting
@@ -39,7 +39,7 @@ export class LaravelAppContainer extends DurableObject<Environment> {
     return this.ctx.container!.getTcpPort(PORT).fetch(forwarded)
   }
 
-  private async startAndWaitForPort(host: String): Promise<void> {
+  private async startAndWaitForPort(): Promise<void> {
     const container = this.ctx.container!
 
     if (!container.running) {
@@ -50,7 +50,7 @@ export class LaravelAppContainer extends DurableObject<Environment> {
         env: {
           APP_DEBUG: env.APP_DEBUG,
           APP_ENV: env.APP_ENV,
-          APP_URL: 'https://' + host + '/',
+          APP_URL: env.APP_URL,
           APP_NAME: env.APP_NAME,
           APP_KEY: env.APP_KEY,
 
