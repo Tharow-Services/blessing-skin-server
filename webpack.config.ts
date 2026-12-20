@@ -12,12 +12,9 @@ interface Env {
 
 export default function (env?: Env): webpack.Configuration {
   const isDev = !env?.production
-  const isGitpod = 'GITPOD_REPO_ROOT' in process.env
   const htmlPublicPath = isDev
-    ? isGitpod
-      ? `${execSync('gp url 8080')}/app/`
-      : '//localhost:8080/app/'
-    : '{{ cdn_base }}/app/'
+    ? '//localhost:8080/app/'
+    : '{{ $cdn_base }}/app/'
 
   return {
     name: 'app',
@@ -85,32 +82,32 @@ export default function (env?: Env): webpack.Configuration {
         templateContent: '',
         chunks: ['app'],
         scriptLoading: 'blocking',
-        filename: 'app.twig',
+        filename: 'app.blade.php',
         publicPath: htmlPublicPath,
       }),
       new HtmlWebpackPlugin({
         templateContent: '',
         chunks: ['style'],
-        filename: 'style.twig',
+        filename: 'style.blade.php',
         publicPath: htmlPublicPath,
       }),
       new HtmlWebpackPlugin({
         templateContent: '',
         chunks: ['home'],
         scriptLoading: 'blocking',
-        filename: 'home.twig',
+        filename: 'home.blade.php',
         publicPath: htmlPublicPath,
       }),
       new HtmlWebpackPlugin({
         templateContent: '',
         chunks: ['home-css'],
-        filename: 'home-css.twig',
+        filename: 'home-css.blade.php',
         publicPath: htmlPublicPath,
       }),
       new HtmlWebpackPlugin({
         templateContent: '',
         chunks: ['spectre'],
-        filename: 'spectre.twig',
+        filename: 'spectre.blade.php',
         publicPath: htmlPublicPath,
       }),
       new HtmlWebpackEnhancementPlugin(),
@@ -151,9 +148,7 @@ export default function (env?: Env): webpack.Configuration {
       hot: true,
       hotOnly: true,
       stats: 'errors-warnings',
-      allowedHosts: ['localhost'].concat(
-        isDev && isGitpod ? ['.gitpod.io'] : [],
-      ),
+      allowedHosts: ['localhost'],
     },
     stats: 'errors-warnings',
     ignoreWarnings: [/size limit/i],

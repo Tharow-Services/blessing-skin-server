@@ -3,10 +3,14 @@
 namespace App\Console\Commands;
 
 use Composer\Semver\Comparator;
+use FilesystemIterator;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel as Artisan;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Cache;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use UnexpectedValueException;
 
 class UpdateCommand extends Command
 {
@@ -14,7 +18,7 @@ class UpdateCommand extends Command
 
     protected $description = 'Execute update.';
 
-    public function handle(Artisan $artisan, Filesystem $filesystem)
+    public function handle(Artisan $artisan, Filesystem $filesystem): void
     {
         $this->procedures()->each(function ($procedure, $version) {
             if (Comparator::lessThan(option('version'), $version)) {

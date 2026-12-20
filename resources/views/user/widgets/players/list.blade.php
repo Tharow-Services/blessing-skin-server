@@ -1,0 +1,2 @@
+<div id="players-list"></div>
+

@@ -1,0 +1,2 @@
+<p class="login-box-msg">{{ trans("auth.login.message") }}</p>
+

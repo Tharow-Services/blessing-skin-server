@@ -2,15 +2,22 @@
 
 namespace Blessing\Renderer;
 
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Exceptions\InvalidArgumentException;
 use Intervention\Image\ImageManager;
 
 class ImageUtil
 {
-    public static function initGdResource($source)
+    /**
+     * @param $source
+     * @return \GdImage
+     * @throws InvalidArgumentException
+     */
+    public static function initGdResource($source): \GdImage
     {
-        $manager = new ImageManager(['driver' => 'gd']);
+        $manager = ImageManager::usingDriver(Driver::class);
 
-        return $manager->make($source)->getCore();
+        return $manager->decode($source)->core()->native();
     }
 
     public static function createEmptyCanvas($width, $height)

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ $locale }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="robots" content="noindex,nofollow">
+    <title>@section('title')
+{{ trans("setup.wizard.master.title") }}
+@show
+</title>
+    {{ include("assets.spectre", true) }}
+    @foreach ($styles as $style)
+      <link rel="stylesheet" href="{{ $style }}">
+    @endforeach
+  </head>
+
+  <body class="bg-secondary">
+    {{ include("errors.languages") }}
+    <div class="hero d-flex">
+      <div class="hero-body">
+        <h1 class="text-center">
+          <a class="text-primary" href="https://github.com/bs-community/blessing-skin-server">
+            Blessing Skin Server
+          </a>
+        </h1>
+        <div class="divider"></div>
+        <h3>@section('subtitle')
+"title"
+@show
+</h3>
+        <div class="divider"></div>
+        @section('content')
+@show
+      </div>
+    </div>
+    @foreach ($scripts as $script)
+      <script src="{{ $script }}"></script>
+    @endforeach
+  </body>
+</html>
+
