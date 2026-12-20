@@ -129,7 +129,7 @@
    * https://developers.cloudflare.com/workers/static-assets/binding/
    */
   "assets": {
-    "directory": "./public/app",
+    "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": false,
   },
