@@ -11,10 +11,15 @@
   "observability": {
     "enabled": true,
   },
+  "assets": {
+    "directory": "./public",
+    "binding": "magic",
+    "run_worker_first": false,
+  },
   "containers": [
     {
       "class_name": "LaravelAppContainer",
-      "image": "./Dockerfile",
+      "image": "./WithAssets.DockerFile",
       "instance_type": "lite",
       "max_instances": 5,
       "constraints": {
@@ -116,11 +121,7 @@
    * Static Assets
    * https://developers.cloudflare.com/workers/static-assets/binding/
    */
-  "assets": {
-    "directory": "./public",
-    "binding": "magic",
-    "run_worker_first": false,
-  },
+
   /**
    * Service Bindings (communicate between multiple Workers)
    * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
