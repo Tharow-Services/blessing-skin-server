@@ -1,0 +1,6 @@
+@if (session_has("msg"))
+  <div class="alert alert-warning">
+    {{ session_pull("msg") }}
+  </div>
+@endif
+

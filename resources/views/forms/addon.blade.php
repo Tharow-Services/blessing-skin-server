@@ -1,0 +1,4 @@
+<div class="input-group-append">
+  <span class="input-group-text">{{ $value }}</span>
+</div>
+

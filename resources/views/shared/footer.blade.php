@@ -1,0 +1,4 @@
+<footer class="main-footer">
+  {{ include("shared.copyright") }}
+</footer>
+
