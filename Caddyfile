@@ -1,0 +1,14 @@
+{
+    frankenphp
+    order php_server before file_server
+
+    servers {
+        # Replace with your Nginx IP or Docker network CIDR (e.g., 127.0.0.1 or 172.18.0.0/16)
+        trusted_proxies static 127.0.0.1
+    }
+}
+
+:8000 {
+    root * /var/www/html/public
+    php_server
+}

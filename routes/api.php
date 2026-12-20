@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::any('', 'HomeController@apiRoot');
 
+Route::any('healthcheck', 'HomeController@apiHealthCheck');
+
 Route::prefix('user')->middleware('auth:oauth')->group(function () {
     Route::get('', 'UserController@user')->middleware(['scope:User.Read']);
 

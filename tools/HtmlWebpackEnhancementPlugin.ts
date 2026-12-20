@@ -8,7 +8,7 @@ class HtmlWebpackEnhancementPlugin {
     compiler.hooks.assetEmitted.tapPromise(
       'HtmlWebpackEnhancementPlugin',
       async (name, { source }) => {
-        if (name.endsWith('.twig')) {
+        if (name.endsWith('.blade.php')) {
           const filePath = path.resolve(
             process.cwd(),
             'resources',

@@ -4,9 +4,11 @@ namespace App\Services;
 
 use App\Services\Facades\Option;
 use BadMethodCallException;
+use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use ReflectionClass;
+use ReflectionException;
 
 /**
  * @method OptionFormText     text(string $id, string|null $name)
@@ -59,7 +61,7 @@ class OptionForm
     }
 
     /**
-     * @throws BadMethodCallException
+     * @throws BadMethodCallException|ReflectionException
      */
     public function __call(string $method, array $params): OptionFormItem
     {
@@ -104,9 +106,11 @@ class OptionForm
     /**
      * Add a piece of data to the option form.
      *
-     * @param string|array $key
+     * @param array|string $key
+     * @param mixed $value
+     * @return OptionForm
      */
-    public function with($key, $value = null): self
+    public function with(array|string $key, mixed $value = null): self
     {
         if (is_array($key)) {
             $this->values = array_merge($this->values, $key);
@@ -141,9 +145,11 @@ class OptionForm
     /**
      * Add a message to the top of option form.
      *
-     * @param string $msg
+     * @param int|string $msg
+     * @param string $style
+     * @return OptionForm
      */
-    public function addMessage($msg = self::AUTO_DETECT, string $style = 'info'): self
+    public function addMessage(int|string $msg = self::AUTO_DETECT, string $style = 'info'): self
     {
         if ($msg == self::AUTO_DETECT) {
             $msg = trans("options.$this->id.message");
@@ -157,9 +163,11 @@ class OptionForm
     /**
      * Add an alert to the top of option form.
      *
-     * @param string $msg
+     * @param int|string $msg
+     * @param string $style
+     * @return OptionForm
      */
-    public function addAlert($msg = self::AUTO_DETECT, string $style = 'info'): self
+    public function addAlert(int|string $msg = self::AUTO_DETECT, string $style = 'info'): self
     {
         if ($msg == self::AUTO_DETECT) {
             $msg = trans("options.$this->id.alert");
@@ -191,7 +199,7 @@ class OptionForm
     }
 
     /**
-     * Add callback which will be always executed.
+     * Add callback which will always be executed.
      */
     public function always(callable $callback): self
     {
@@ -343,9 +351,9 @@ class OptionForm
 
 class OptionFormItem
 {
-    public $id;
+    public string $id;
 
-    public $name;
+    public mixed $name;
 
     public $hint;
 
@@ -432,7 +440,7 @@ class OptionFormText extends OptionFormItem
         return $this;
     }
 
-    public function render()
+    public function render(): Factory|\Illuminate\Contracts\View\View|\Illuminate\View\View
     {
         return view('forms.text')->with([
             'id' => $this->id,

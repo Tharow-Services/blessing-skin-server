@@ -77,6 +77,16 @@ class User extends Authenticatable
         return $this->permission >= static::ADMIN;
     }
 
+    public function getUserType(): string
+    {
+        switch ($this->permission) {
+            case static::NORMAL: return 'normal';
+            case static::ADMIN: return 'admin';
+            case static::SUPER_ADMIN: return 'super-admin';
+            case static::BANNED: return 'banned';
+        }
+    }
+
     public function closet(): BelongsToMany
     {
         return $this->belongsToMany(Texture::class, 'user_closet')->withPivot('item_name');

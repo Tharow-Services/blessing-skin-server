@@ -4,19 +4,16 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use AllowDynamicProperties;
 use ArrayAccess;
-use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 /**
+ * @property array|ArrayAccess|mixed $title
  * @property array|ArrayAccess|mixed $name
  * @property array|ArrayAccess|mixed $version
- * @property array|ArrayAccess|mixed $title
  */
-#[AllowDynamicProperties]
 class Plugin
 {
     public const array README_FILES = [
@@ -31,7 +28,7 @@ class Plugin
     /** package.json of the package. */
     protected array $manifest;
 
-    protected $enabled = false;
+    protected bool $enabled = false;
 
     public function __construct(string $path, array $manifest)
     {
@@ -79,7 +76,7 @@ class Plugin
         return Arr::has($this->manifest, 'enchants.config');
     }
 
-    public function getConfigClass()
+    public function getConfigClass(): string
     {
         $name = Arr::get($this->manifest, 'enchants.config');
 

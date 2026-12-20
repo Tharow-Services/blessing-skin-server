@@ -3,7 +3,7 @@
 \[\[toc\]\]
 
 Views are just HTML, using Laravel's Blade templating engine, and Twig
-since Blessing Skin v5.
+since Blessing Skin v5. since Blessing Skin v7 uses only Blade templates
 
 For more detailed usage of views, please refer to the
 [Views](http://d.laravel-china.org/docs/7.x/views) section of the

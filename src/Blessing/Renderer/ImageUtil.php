@@ -2,7 +2,7 @@
 
 namespace Blessing\Renderer;
 
-use Imagick;
+use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Exceptions\InvalidArgumentException;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Interfaces\CoreInterface;
@@ -16,7 +16,7 @@ class ImageUtil
      */
     public static function initGdResource($source): \GdImage
     {
-        $manager = ImageManager::usingDriver(new Imagick());
+        $manager = ImageManager::usingDriver(Driver::class);
 
         return $manager->decode($source)->core()->native();
     }

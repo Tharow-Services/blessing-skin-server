@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Encryption\Encrypter;
 
 class SaltRandomCommand extends Command
 {
@@ -39,6 +40,6 @@ class SaltRandomCommand extends Command
 
     protected function generateRandomSalt(): string
     {
-        return bin2hex(resolve(\Illuminate\Contracts\Encryption\Encrypter::class)->generateKey('AES-128-CBC'));
+        return bin2hex(resolve(Encrypter::class)->generateKey('AES-128-CBC'));
     }
 }
