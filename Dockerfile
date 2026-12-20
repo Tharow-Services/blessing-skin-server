@@ -1,27 +1,3 @@
-FROM node:22-alpine as frontend
-
-WORKDIR /app
-
-RUN npm install -g corepack@latest --force && \
-    corepack enable && \
-    corepack prepare yarn@4.2.2 --activate
-
-COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile
-
-COPY postcss.config.js tsconfig.build.json tsconfig.json webpack.config.ts ./
-COPY tools/*Plugin.ts ./tools/
-
-COPY resources ./resources
-
-RUN yarn build && \
-    cp resources/assets/src/images/bg.webp public/app/ && \
-    cp resources/assets/src/images/favicon.ico public/app/ && \
-    rm -rf *.config.js *.config.ts tsconfig.* \
-      package.json yarn.lock node_modules/ \
-      resources/assets/ resources/lang resources/misc resources/misc/backgrounds/ \
-      tools/
-
 FROM dunglas/frankenphp:php8.4
 
 RUN install-php-extensions gd zip pgsql imagick pdo_pgsql pcntl
@@ -40,11 +16,7 @@ RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache
 RUN php artisan route:cache \
     && php artisan view:cache
 
-COPY --from=frontend /app/public ./public
-COPY --from=frontend /app/resources/views/assets ./resources/views/assets
-
-
-# RUN php artisan config:cache // Never done as config to handled by cloudflare
+# RUN php artisan config:cache // Never done as config is handled by cloudflare
 
 RUN touch /app/storage/install.lock
 
