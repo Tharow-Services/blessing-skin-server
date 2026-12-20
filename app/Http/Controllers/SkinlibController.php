@@ -109,7 +109,7 @@ class SkinlibController extends Controller
         /** @var User $user */
         $user = Auth::user();
         /** @var FilesystemAdapter $disk */
-        $disk = Storage::disk('textures');
+        $disk = Storage::disk(config('filesystems.texture'));
 
         if ($disk->missing($texture->hash)) {
             if (option('auto_del_invalid_texture')) {
@@ -336,7 +336,7 @@ class SkinlibController extends Controller
         $texture->save();
 
         /** @var FilesystemAdapter $disk */
-        $disk = Storage::disk('textures');
+        $disk = Storage::disk(config('filesystems.texture'));
         if ($disk->missing($hash)) {
             $disk->put($hash, $sanitized);
         }
@@ -366,7 +366,7 @@ class SkinlibController extends Controller
 
         // check if file occupied
         if (Texture::where('hash', $texture->hash)->count() === 1) {
-            Storage::disk('textures')->delete($texture->hash);
+            Storage::disk(config('filesystems.texture'))->delete($texture->hash);
         }
 
         $texture->delete();

@@ -30,8 +30,8 @@ class Texture extends Model
     use HasFactory;
 
     public $primaryKey = 'tid';
-    public const CREATED_AT = 'upload_at';
-    public const UPDATED_AT = null;
+    public const string CREATED_AT = 'upload_at';
+    public const string UPDATED_AT = 'updated_at';
 
     protected $fillable = [
         'name', 'type', 'uploader', 'public', 'likes',

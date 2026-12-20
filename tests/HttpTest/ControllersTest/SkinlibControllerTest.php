@@ -151,7 +151,7 @@ class SkinlibControllerTest extends TestCase
 
         // Show a texture
         $texture = Texture::factory()->create();
-        Storage::disk('textures')->put($texture->hash, '');
+        Storage::disk(config('filesystems.texture'))->put($texture->hash, '');
         $this->get('/skinlib/show/'.$texture->tid)->assertViewHas('texture');
         $filter->assertApplied('grid:skinlib.show');
 
@@ -161,7 +161,7 @@ class SkinlibControllerTest extends TestCase
             'uploader' => $uploader->uid,
             'public' => false,
         ]);
-        Storage::disk('textures')->put($texture->hash, '');
+        Storage::disk(config('filesystems.texture'))->put($texture->hash, '');
         $this->get('/skinlib/show/'.$texture->tid)
             ->assertForbidden()
             ->assertSee(trans('skinlib.show.private'));

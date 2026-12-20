@@ -61,8 +61,7 @@ class TextureController extends Controller
         $hash = $texture->hash;
         $usePNG = $request->has('png') || !(imagetypes() & IMG_WEBP);
         $format = $usePNG ? 'png' : 'webp';
-
-        $disk = Storage::disk('textures');
+        $disk = Storage::disk(config('filesystems.texture'));
         abort_if($disk->missing($hash), 404);
 
         $height = (int) $request->query('height', 200);
@@ -98,12 +97,12 @@ class TextureController extends Controller
 
     public function texture(string $hash)
     {
-        $disk = Storage::disk('textures');
+        $disk = Storage::disk(config('filesystems.texture'));
         abort_if($disk->missing($hash), 404);
 
         $lastModified = Carbon::createFromTimestamp($disk->lastModified($hash));
         // Redirect to remote storage url if set
-        if (config("filesystems.disks.textures.driver") !== 'local') {
+        if (config("filesystems.texture") !== 'textures') {
             return redirect($disk->url($hash));
         }
         return response($disk->get($hash))
@@ -153,7 +152,7 @@ class TextureController extends Controller
         $usePNG = $request->has('png') || !(imagetypes() & IMG_WEBP);
         $format = $usePNG ? 'png' : 'webp';
 
-        $disk = Storage::disk('textures');
+        $disk = Storage::disk(config('filesystems.texture'));
         if (is_null($texture) || $disk->missing($texture->hash)) {
             $image = $this->imgMgr->decode(resource_path("misc/textures/avatar$mode.png"))
                 ->resize($size, $size)

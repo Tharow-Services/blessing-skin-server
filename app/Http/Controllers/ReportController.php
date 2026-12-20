@@ -109,7 +109,7 @@ class ReportController extends Controller
                 $texture = $report->texture;
                 if ($texture) {
                     $dispatcher->dispatch('texture.deleting', [$texture]);
-                    Storage::disk('textures')->delete($texture->hash);
+                    Storage::disk(config('filesystems.texture'))->delete($texture->hash);
                     $texture->delete();
                     $dispatcher->dispatch('texture.deleted', [$texture]);
                 } else {
