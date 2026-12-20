@@ -17,6 +17,10 @@
       "image": "./Dockerfile",
       "instance_type": "lite",
       "max_instances": 5,
+      "constraints": {
+        "regions": ["ENAM", "WNAM"],
+        "jurisdiction": "fedramp",
+      },
     },
   ],
   "durable_objects": {
