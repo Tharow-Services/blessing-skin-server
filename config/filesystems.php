@@ -29,6 +29,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Default Texture Filesystem Disk
+    |--------------------------------------------------------------------------
+    |
+    | Using for Texture Storage, this value to select which storage driver you wish to use.
+    |
+    |
+    |
+    */
+
+    'texture' => env('FILESYSTEM_TEXTURE', 'textures'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -46,14 +59,38 @@ return [
             'root' => storage_path('app'),
         ],
 
-        'root' => [
-            'driver' => 'local',
-            'root' => base_path(),
+        'r2' => [
+            'driver' => 's3',
+            'key' => env('R2_ACCESS_KEY_ID'),
+            'secret' => env('R2_SECRET_ACCESS_KEY'),
+            'region' => env('R2_DEFAULT_REGION', 'auto'),
+            'bucket' => env('R2_BUCKET'),
+            'url' => env('R2_URL'),
+            'endpoint' => env('R2_ENDPOINT', str("https://")->append(env('CLOUDFLARE_ACCOUNT_ID'))->append(".r2.cloudflarestorage.com")),
+            'use_path_style_endpoint' => env('R2_USE_PATH_STYLE_ENDPOINT', false),
+            'throw' => env('R2_THROW', true),
+
+            // R2 Compatibility & Performance Tuning
+            'retain_visibility' => false,
+            'visibility' => 'private',
+            'root' => env('R2_ROOT', ''),
+            'options' => [
+                'CacheControl' => 'public, max-age=31536000, immutable',
+            ],
+            'http' => [
+                'connect_timeout' => 5,
+                'timeout' => 30,
+            ],
         ],
 
         'textures' => [
-            'driver' => env('FS_DRIVER', 'local'),
+            'driver' => 'local',
             'root' => env('TEXTURES_DIR', storage_path('textures')),
+        ],
+
+        'root' => [
+            'driver' => 'local',
+            'root' => base_path(),
         ],
 
         'testing' => [

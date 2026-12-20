@@ -27,6 +27,14 @@ class AppServiceProvider extends ServiceProvider
         $this->configureUrlGenerator($request);
 //        Auth::viaRequest('mtls', $this->mtlsAuthenticate(...));
         Auth::extend('mtls-session', $this->mtls(...));
+
+        if (config('app.url')) {
+            URL::useOrigin(config('app.url'));
+        }
+
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
     }
 
     /**

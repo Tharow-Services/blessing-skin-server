@@ -57,15 +57,6 @@ const Login: React.FC = () => {
     event.preventDefault()
     setIsPending(true)
 
-    const mtls = await fetch.get(urls.auth.mtls_status())
-
-    if (mtls.statusCode === 200) {
-      setIdentification('certificate')
-      setPassword('certificate')
-      setRemember(false)
-      setHasTooManyFails(false)
-    }
-
     const response = await fetch.post<Response>(urls.auth.login(), {
       identification,
       password,

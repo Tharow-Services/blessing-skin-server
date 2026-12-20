@@ -39,4 +39,12 @@ class HomeController extends Controller
             'site_name' => option('site_name'),
         ]);
     }
+
+    public function apiHealthCheck()
+    {
+        return response()->json([
+            'blessing_skin' => config('app.version'),
+            'spec' => 0,
+        ]);
+    }
 }

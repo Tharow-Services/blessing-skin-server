@@ -1,0 +1,84 @@
+FROM node:alpine as frontend
+
+WORKDIR /app
+
+RUN npm install -g corepack@latest --force && \
+    corepack enable && \
+    corepack prepare yarn@4.2.2 --activate
+
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
+
+COPY postcss.config.js tsconfig.build.json tsconfig.json webpack.config.ts ./
+COPY tools/*Plugin.ts ./tools/
+
+COPY resources ./resources
+
+RUN yarn build && \
+    cp resources/assets/src/images/bg.webp public/app/ && \
+    cp resources/assets/src/images/favicon.ico public/app/ && \
+    rm -rf *.config.js *.config.ts tsconfig.* \
+      package.json yarn.lock node_modules/ \
+      resources/assets/ resources/lang resources/misc resources/misc/backgrounds/ \
+      tools/
+
+FROM dunglas/frankenphp:php8.4 as builder
+
+RUN install-php-extensions gd zip mbstring pgsql imagick sqlite3 pdo_pgsql
+
+WORKDIR /app
+
+ENV FRANKENPHP_CONFIG="worker ./public/index.php"
+
+
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+COPY composer.json composer.lock ./
+
+
+RUN composer install \
+      --prefer-dist \
+      --no-dev \
+      --no-suggest \
+      --no-progress \
+      --no-autoloader \
+      --no-scripts \
+      --no-interaction \
+      --ignore-platform-reqs
+
+
+
+
+
+COPY . ./
+
+COPY /app ./
+#COPY --from=builder /app ./
+COPY --from=frontend /app/public ./public
+COPY --from=frontend /app/resources/views/assets ./resources/views/assets
+
+
+RUN chown -R www-data:www-data /app/bootstrap/cache
+
+RUN mv .env.example .env && \
+        mv .env storage/ && \
+        ln -s storage/.env .env && \
+        touch storage/database.db && \
+        mkdir storage/plugins && \
+        sed 's/PLUGINS_DIR=null/PLUGINS_DIR=\/app\/storage\/plugins/' -i storage/.env && \
+        sed 's/DB_CONNECTION=mysql/DB_CONNECTION=sqlite/' -i storage/.env && \
+        sed 's/DB_DATABASE=blessingskin/DB_DATABASE=\/app\/storage\/database\.db/' -i storage/.env
+
+RUN composer dump-autoload -o --no-dev -n && \
+    rm -rf *.config.js *.config.ts tsconfig.* \
+      package.json yarn.lock node_modules/ \
+      resources/assets/ resources/misc resources/misc/backgrounds/ \
+      tools/ \
+    && php artisan key:generate
+
+RUN touch ./storage/install.lock
+
+EXPOSE 8080
+
+VOLUME ["/app/storage"]

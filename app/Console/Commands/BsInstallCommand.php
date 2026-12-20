@@ -13,7 +13,7 @@ class BsInstallCommand extends Command
 
     protected $description = 'Execute installation and create a super administrator.';
 
-    public function handle(Filesystem $filesystem)
+    public function handle(Filesystem $filesystem): void
     {
         if ($filesystem->exists(storage_path('install.lock'))) {
             $this->info('You have installed Blessing Skin Server. Nothing to do.');
