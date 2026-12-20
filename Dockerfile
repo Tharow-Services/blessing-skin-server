@@ -8,7 +8,7 @@ COPY . /app
 
 # Install Composer dependencies (assuming composer binary is copied or installed)
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-source
 
 # Ensure storage and cache directories are writable
 RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache
