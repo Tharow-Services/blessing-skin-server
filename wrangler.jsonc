@@ -69,6 +69,7 @@
 
   "secrets": {
     "required": [
+      "APP_URL",
       "APP_NAME",
       "APP_KEY",
       "CLOUDFLARE_ACCOUNT_ID",
