@@ -19,7 +19,7 @@
       "max_instances": 5,
       "constraints": {
         "regions": ["ENAM", "WNAM"],
-        "jurisdiction": "fedramp",
+        "jurisdiction": "us",
       },
     },
   ],
