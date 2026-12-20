@@ -88,6 +88,11 @@ return [
             'root' => env('TEXTURES_DIR', storage_path('textures')),
         ],
 
+        'root' => [
+            'driver' => 'local',
+            'root' => base_path(),
+        ],
+
         'testing' => [
             'driver' => 'memory',
         ],
