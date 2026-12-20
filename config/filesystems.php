@@ -66,7 +66,7 @@ return [
             'region' => env('R2_DEFAULT_REGION', 'auto'),
             'bucket' => env('R2_BUCKET'),
             'url' => env('R2_URL'),
-            'endpoint' => env('R2_ENDPOINT', "https://{${env('CLOUDFLARE_ACCOUNT_ID')}}.r2.cloudflarestorage.com"),
+            'endpoint' => env('R2_ENDPOINT', str("https://")->append(env('CLOUDFLARE_ACCOUNT_ID'))->append(".r2.cloudflarestorage.com")),
             'use_path_style_endpoint' => env('R2_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => env('R2_THROW', true),
 
