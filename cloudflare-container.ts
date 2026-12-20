@@ -82,8 +82,6 @@ export class LaravelAppContainer extends DurableObject<Environment> {
           CACHE_DRIVER: env.CACHE_DRIVER,
           SESSION_DRIVER: env.SESSION_DRIVER,
           QUEUE_CONNECTION: env.QUEUE_CONNECTION,
-
-          SESSION_SECURE_COOKIE: true,
         },
       })
     }

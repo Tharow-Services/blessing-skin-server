@@ -6,7 +6,7 @@
     "command": "bash ./tools/build.sh",
     "cwd": "./",
   },
-  "compatibility_date": "2025-10-08",
+  "compatibility_date": "2026-10-08",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true,
@@ -19,7 +19,7 @@
       "max_instances": 5,
       "constraints": {
         "regions": ["ENAM", "WNAM"],
-        "jurisdiction": "us",
+        "jurisdiction": "fedramp",
       },
     },
   ],
@@ -47,18 +47,6 @@
     "mode": "targeted",
     "hostname": "srv.tharow.net",
   },
-  /**
-   * Bindings
-   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-   * databases, object storage, AI inference, real-time communication and more.
-   * https://developers.cloudflare.com/workers/runtime-apis/bindings/
-   */
-  "r2_buckets": [
-    {
-      "binding": "blessingskin",
-      "bucket_name": "blessingskin",
-    },
-  ],
   /**
    * Environment Variables
    * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
