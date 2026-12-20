@@ -6,7 +6,7 @@
     "command": "bash ./tools/build.sh",
     "cwd": "./",
   },
-  "compatibility_date": "2026-10-08",
+  "compatibility_date": "2026-12-19",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true,
@@ -118,7 +118,7 @@
    */
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS",
+    "binding": "magic",
     "run_worker_first": false,
   },
   /**
