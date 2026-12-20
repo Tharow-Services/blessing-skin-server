@@ -7,7 +7,7 @@
     {{ trans("auth.bind.message") }}
   </p>
   <form method="post">
-    {{ csrf_field() }}
+    {{  csrf_field() }}
     <div class="input-group mb-3">
       <input type="email" name="email" class="form-control" placeholder={{ trans("auth.email") }} required>
       <div class="input-group-append">
@@ -21,10 +21,10 @@
         <i class="icon fas fa-exclamation-triangle"></i>
         {{ $errors->first }}
       </div>
-    @elseif (session_has("errorMessage"))
+    @elseif (Session::has("errorMessage"))
       <div class="alert alert-danger">
         <i class="icon fas fa-exclamation-triangle"></i>
-        {{ session_pull("errorMessage") }}
+        {{ Session::pull("errorMessage") }}
       </div>
     @endif
     <button type="submit" class="btn btn-primary btn-block">

@@ -4,7 +4,7 @@
 @endsection
 @section('content')
   @foreach ($rows as $row)
-    {{ include($row) }}
+    @include($row)
   @endforeach
 @endsection
 @section('before_foot')

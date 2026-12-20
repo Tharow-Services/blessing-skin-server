@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ $locale }}">
   <head>
-    {{ include("shared.head") }}
+    @include("shared.head")
     <title>@section('title')
 @show
  - {{ $site_name }}</title>
@@ -23,7 +23,7 @@
 
     @section('before_foot')
 @show
-    {{ include("shared.foot") }}
+    @include("shared.foot")
   </body>
 </html>
 

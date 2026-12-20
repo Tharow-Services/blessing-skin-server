@@ -34,8 +34,6 @@ jobs:
         run: |
           cp .env.example .env
           mkdir -p resources/views/overrides
-      - name: Validate Twig templates
-        run: php artisan twig:lint -v
       - name: Check coding style
         run: ./vendor/bin/php-cs-fixer fix --dry-run --stop-on-violation --diff --format=txt
   build:

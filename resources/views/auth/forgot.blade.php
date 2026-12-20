@@ -4,9 +4,9 @@
 @endsection
 @section('content')
   <p class="login-box-msg">{{ trans("auth.forgot.message") }}</p>
-  @if (session_has("msg"))
+  @if (Session::has("msg"))
     <div class="alert alert-warning">
-      {{ session_pull("msg") }}
+      {{ Session::pull("msg") }}
     </div>
   @endif
   <main></main>

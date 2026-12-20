@@ -22,7 +22,7 @@
 
     <p>{{ trans("auth.bind.introduction") }}</p>
 
-    @if ($errors->any)
+    @if ($errors->any())
       <div class="alert alert-warning">
         <i class="icon fas fa-exclamation-triangle" />
         {{ $errors->first }}

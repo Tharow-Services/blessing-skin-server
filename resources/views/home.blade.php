@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ $locale }}">
   <head>
-    {{ include("shared.head") }}
+    @include("shared.head")
     <link rel="preload" as="image" href="{{ $home_pic_url }}">
     <title>{{ $site_name }}</title>
     <style>
@@ -13,7 +13,7 @@
         @endif
       }
     </style>
-    {{ include("assets.home-css", true) }}
+    @include("assets.home-css")
   </head>
 
   <body class="hold-transition layout-top-nav">
@@ -36,10 +36,10 @@
                 <a class="nav-link" href="{{ url("skinlib") }}">{{ trans("general.skinlib") }}</a>
               </li>
 
-              {{ include("shared.languages") }}
+              @include("shared.languages")
 
-              @if (auth_check())
-                {{ include("shared.user-menu") }}
+              @if (Auth::check())
+                @include("shared.user-menu")
               @else
                 <li class="nav-item">
                   <a class="nav-link" href="{{ url("auth/login") }}">
@@ -60,7 +60,7 @@
             {{ $site_description }}
           </p>
           <p>
-            @if (auth_check())
+            @if (Auth::check())
               <a href="{{ url("user") }}" class="main-button">
                 {{ trans("general.user-center") }}
               </a>
@@ -76,7 +76,7 @@
       @if ($hide_intro)
         <div id="copyright" class="without-intro">
           <div class="container">
-            {{ include("shared.copyright") }}
+            @include("shared.copyright")
           </div>
         </div>
       @endif
@@ -121,7 +121,7 @@
       </div>
       <div id="copyright" class="with-intro">
         <div class="container">
-          {{ include("shared.copyright") }}
+          @include("shared.copyright")
         </div>
       </div>
     @endif
@@ -129,8 +129,8 @@
     <script type="application/json" id="blessing-extra">
       {!! json_encode(["transparent_navbar" => $transparent_navbar]) !!}
     </script>
-    {{ include("assets.home", true) }}
-    {{ include("shared.foot") }}
+    @include("assets.home")
+    @include("shared.foot")
   </body>
 </html>
 
