@@ -200,6 +200,10 @@ Route::prefix('admin')
             Route::get('', 'UpdateController@showUpdatePage')->name('view');
             Route::post('download', 'UpdateController@download')->name('download');
         });
+        Route::prefix('news')->name('news.')->group(function () {
+            Route::view('', 'admin.news.news')->name('view');
+            Route::get('admin', 'NewsController@adminNews')->name('news');
+        });
     });
 
 Route::prefix('setup')->name('setup.')->group(function () {
@@ -221,4 +225,8 @@ Route::prefix('oauth')->name('oauth.')->group(function () {
         Route::get('clients', 'OAuthController@getOAuthClient')->name('get-oauth-client');
         Route::delete('clients/{clientId}', 'OAuthController@deleteOAuthClient')->name('delete-oauth-client');
     });
+});
+
+Route::prefix('news')->name('news.')->group(function () {
+    Route::view('', 'news.index')->name('news-home');
 });

@@ -2,7 +2,9 @@
 
 namespace Tests;
 
+use App\Models\User;
 use Illuminate\Contracts\Console\Kernel as Artisan;
+use Illuminate\Database\DatabaseManager;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Str;
@@ -50,7 +52,7 @@ class SetupControllerTest extends TestCase
         $this->post('/setup/database', $fake)->assertRedirect('/setup/info');
         $this->get('/setup/database')->assertRedirect('/setup/info');
 
-        $this->mock(\Illuminate\Database\DatabaseManager::class, function ($mock) {
+        $this->mock(DatabaseManager::class, function ($mock) {
             $mock->shouldReceive('connection')->andThrow(new \Exception())->once();
         });
         $this->post('/setup/database', ['type' => 'sqlite'])
@@ -81,7 +83,7 @@ class SetupControllerTest extends TestCase
         $this->post('/setup/finish')
             ->assertDontSee(trans('setup.wizard.finish.title'));
 
-        // Not an valid email address
+        // Not a valid email address
         $this->post('/setup/finish', ['email' => 'not_an_email'])
             ->assertDontSee(trans('setup.wizard.finish.title'));
 
@@ -147,7 +149,7 @@ class SetupControllerTest extends TestCase
             'password_confirmation' => '12345678',
             'site_name' => 'bs',
         ])->assertSee(trans('setup.wizard.finish.title'));
-        $superAdmin = \App\Models\User::find(1);
+        $superAdmin = User::find(1);
         $this->assertEquals('a@b.c', $superAdmin->email);
         $this->assertTrue($superAdmin->verifyPassword('12345678'));
         $this->assertEquals('nickname', $superAdmin->nickname);

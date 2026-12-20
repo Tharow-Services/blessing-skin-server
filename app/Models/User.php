@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Guards\MtlsSessionGuard;
 use App\Models\Concerns\HasPassword;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -122,5 +123,9 @@ class User extends Authenticatable
     public function getAuthIdentifier()
     {
         return $this->uid;
+    }
+
+    public function isCertLogin(): bool {
+        return $this->getRememberToken() === MtlsSessionGuard::MTLS_KEY;
     }
 }

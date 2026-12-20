@@ -18,9 +18,11 @@
       @endif
     @endforeach
     <div class="dropdown-divider"></div>
+    {% if user.email =="SuperAdmin@localhost" %}
     <a class="dropdown-item" href="#" id="logout-button">
       {{ trans("general.logout") }}
     </a>
+    {% endif %}
   </div>
 </li>
 

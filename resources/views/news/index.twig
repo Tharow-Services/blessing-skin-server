@@ -1,0 +1,15 @@
+{% extends 'news.base' %}
+
+{% block title %}{{ trans('general.news') }}{% endblock %}
+
+{% block content %}
+  <div class="content-wrapper">
+    {{ news.content|raw }}
+  </div>
+{% endblock %}
+
+{% block before_foot %}
+  <script id="blessing-extra" type="application/json">
+    {{ {currentUid: auth_user().uid}|json_encode|raw }}
+  </script>
+{% endblock %}

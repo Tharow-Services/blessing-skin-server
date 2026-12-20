@@ -5,6 +5,7 @@ namespace Blessing\Renderer;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Exceptions\InvalidArgumentException;
 use Intervention\Image\ImageManager;
+use Intervention\Image\Interfaces\CoreInterface;
 
 class ImageUtil
 {

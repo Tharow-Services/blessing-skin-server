@@ -79,3 +79,12 @@ Route::prefix('admin')
 
         Route::post('notifications', 'NotificationsController@send')->middleware(['scope:Notification.ReadWrite']);
     });
+
+Route::prefix('news')->group(function () {
+    Route::get('{type}', 'NewsController@getNews');
+    Route::middleware(['auth','role:admin','scope:News.ReadWrite'])->group(function () {
+        Route::post('', 'NewsController@create');
+        Route::put('{id}', 'NewsController@update');
+        Route::delete('{id}', 'NewsController@remove');
+    });
+});

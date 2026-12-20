@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Symfony\Component\Process\Process;
 
 class AdminController extends Controller
 {
@@ -55,14 +56,14 @@ class AdminController extends Controller
         $mapping = fn ($item) => count($item);
         $aligning = fn ($data) => fn ($day) => $data->get($day) ?? 0;
 
-        /** @var Collection */
+        /** @var Collection $grouping */
         $userRegistration = User::where('register_at', '>=', $oneMonthAgo)
             ->select('register_at')
             ->get()
             ->groupBy($grouping('register_at'))
             ->map($mapping);
 
-        /** @var Collection */
+        /** @var Collection $grouping */
         $textureUploads = Texture::where('upload_at', '>=', $oneMonthAgo)
             ->select('upload_at')
             ->get()
@@ -100,7 +101,7 @@ class AdminController extends Controller
         ]);
 
         if ($filesystem->exists(base_path('.git'))) {
-            $process = new \Symfony\Component\Process\Process(
+            $process = new Process(
                 ['git', 'log', '--pretty=%H', '-1']
             );
             $process->run();
