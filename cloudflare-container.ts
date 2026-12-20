@@ -46,8 +46,44 @@ export class LaravelAppContainer extends DurableObject<Environment> {
       container.start({
         image: container.images.base,
         instance: 'lite',
-        enableInternet: false,
-        env: env,
+        enableInternet: true,
+        env: {
+          APP_DEBUG: env.APP_DEBUG.get(),
+          APP_ENV: env.APP_ENV.get(),
+          APP_URL: env.APP_URL.get(),
+          APP_NAME: env.APP_NAME.get(),
+          APP_KEY: env.APP_KEY.get(),
+
+          OCTANE_SERVER: env.OCTANE_SERVER.get(),
+
+          CLOUDFLARE_ACCOUNT_ID: env.CLOUDFLARE_ACCOUNT_ID.get(),
+          CLOUDFLARE_API_TOKEN: env.CLOUDFLARE_API_TOKEN.get(),
+
+          DB_CONNECTION: env.DB_CONNECTION.get(),
+          CF_D1_DATABASE_ID: env.CF_D1_DATABASE_ID.get(),
+
+          MAIL_MAILER: env.MAIL_MAILER.get(),
+
+          PWD_METHOD: env.PWD_METHOD.get(),
+          BCRYPT_ROUNDS: env.BCRYPT_ROUNDS.get(),
+          TEXTURES_DRIVER: env.TEXTURES_DRIVER.get(),
+          FILESYSTEM_DRIVER: env.FILESYSTEM_DRIVER.get(),
+          AWS_ACCESS_KEY_ID: env.AWS_ACCESS_KEY_ID.get(),
+          AWS_SECRET_ACCESS_KEY: env.AWS_SECRET_ACCESS_KEY.get(),
+          AWS_BUCKET: env.AWS_BUCKET.get(),
+          AWS_DEFAULT_REGION: env.AWS_DEFAULT_REGION.get(),
+          AWS_ENDPOINT: env.AWS_ENDPOINT.get(),
+          AWS_URL: env.AWS_URL.get(),
+
+          CLOUDFLARE_KV_NAMESPACE_ID: env.CLOUDFLARE_KV_NAMESPACE_ID.get(),
+          CLOUDFLARE_KV_PREFIX: env.CLOUDFLARE_KV_PREFIX.get(),
+          CACHE_STORE: env.CACHE_STORE.get(),
+          CACHE_DRIVER: env.CACHE_DRIVER.get(),
+          SESSION_DRIVER: env.SESSION_DRIVER.get(),
+          QUEUE_CONNECTION: env.QUEUE_CONNECTION.get(),
+
+          SESSION_SECURE_COOKIE: true,
+        },
       })
     }
     this.observeExit()

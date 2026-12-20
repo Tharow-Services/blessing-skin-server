@@ -44,16 +44,11 @@ COPY --from=frontend /app/public ./public
 COPY --from=frontend /app/resources/views/assets ./resources/views/assets
 
 
-# RUN php artisan config:cache
-
-#COPY .env.docker /app/.env
+# RUN php artisan config:cache // Never done as config to handled by cloudflare
 
 RUN touch /app/storage/install.lock
 
 COPY Caddyfile /etc/frankenphp/Caddyfile
-
-#RUN php artisan key:generate
-# Force generate APP_KEY for build system
 
 EXPOSE 8000
 VOLUME ["/app/storage"]
