@@ -8,33 +8,27 @@
     <title>@section('title')
 @show
  - {{ $site_name }}</title>
-    {{ include("assets.spectre", true) }}
-    @foreach ($styles as $style)
-      <link rel="stylesheet" href="{{ $style }}">
-    @endforeach
+    @include("assets.spectre")
+
   </head>
 
   <body class="bg-gray">
-    {{ include("errors.languages") }}
+    @include("errors.languages")
     <div class="hero d-flex">
       <div class="hero-body text-center">
         <h1><a class="text-primary" href="{{ url("/") }}">{{ $site_name }}</a></h1>
         <div class="divider"></div>
         <h3 style="margin-top: 15vh;">@section('subtitle')
-"title"
 @show
 </h3>
         @section('message')
 @show
         <div class="divider"></div>
-        @if (auth_user()->admin)
-          <a class="btn btn-link" href="https://blessing.netlify.com/faq.html" target="_blank">FAQ</a>
+        @if (Auth::user()->isAdmin())
+          <a class="btn btn-link" href="https://wiki.blessingskin.com/bs-server/faq.html" target="_blank">FAQ</a>
         @endif
       </div>
     </div>
-    @foreach ($scripts as $script)
-      <script src="{{ $script }}"></script>
-    @endforeach
   </body>
 </html>
 

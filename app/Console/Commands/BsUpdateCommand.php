@@ -3,18 +3,14 @@
 namespace App\Console\Commands;
 
 use Composer\Semver\Comparator;
-use FilesystemIterator;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel as Artisan;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Cache;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
-use UnexpectedValueException;
 
-class UpdateCommand extends Command
+class BsUpdateCommand extends Command
 {
-    protected $signature = 'update';
+    protected $signature = 'bs:update';
 
     protected $description = 'Execute update.';
 

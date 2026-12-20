@@ -2,7 +2,7 @@
 @section('title', "403 Forbidden")
 @section('message')
   <p>
-    {{ trans("errors.exception.detail", ["msg" => (($exception->message) ? ($exception->message) : (trans("errors.http.msg-403")))]) }}
+      {!! trans("errors.exception.detail", ["msg" => (!blank($exception->getMessage()) ? $exception->getMessage() : (trans("errors.http.msg-404")))]) !!}
   </p>
 @endsection
 

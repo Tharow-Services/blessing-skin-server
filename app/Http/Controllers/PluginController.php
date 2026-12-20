@@ -21,10 +21,10 @@ class PluginController extends Controller
             } elseif ($plugin->hasConfigView()) {
                 return $plugin->getConfigView();
             } else {
-                return abort(404, trans('admin.plugins.operations.no-config-notice'));
+                abort(404, trans('admin.plugins.operations.no-config-notice'));
             }
         } else {
-            return abort(404, trans('admin.plugins.operations.no-config-notice'));
+            abort(404, trans('admin.plugins.operations.no-config-notice'));
         }
     }
 
