@@ -31,7 +31,7 @@ class Texture extends Model
 
     public $primaryKey = 'tid';
     public const string CREATED_AT = 'upload_at';
-    public const string UPDATED_AT = 'updated_at';
+    public const null UPDATED_AT = null;
 
     protected $fillable = [
         'name', 'type', 'uploader', 'public', 'likes',
