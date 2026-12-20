@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use Illuminate\Database\QueryException;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +11,9 @@ class Option
 {
     protected $items;
 
+    /**
+     * @throws FileNotFoundException
+     */
     public function __construct(Filesystem $filesystem)
     {
         $cachePath = storage_path('options.php');
@@ -25,12 +28,12 @@ class Option
             return;
         }
 
-        $this->items = DB::table('options')
-            ->get()
-            ->mapWithKeys(fn ($item) => [$item->option_name => $item->option_value]);
+        $this->items = DB::table('options')->get(['option_name', 'option_value'])->mapWithKeys(
+            fn ($item) => [$item->option_name => $item->option_value]
+        );
     }
 
-    public function get($key, $default = null, $raw = false)
+    public function get($key, $default = null, $raw = false): mixed
     {
         if (!$this->items->has($key) && Arr::has(config('options'), $key)) {
             $this->set($key, config("options.$key"));
@@ -41,25 +44,15 @@ class Option
             return $value;
         }
 
-        switch (strtolower($value)) {
-            case 'true':
-            case '(true)':
-                return true;
-
-            case 'false':
-            case '(false)':
-                return false;
-
-            case 'null':
-            case '(null)':
-                return null;
-
-            default:
-                return $value;
-        }
+        return match (strtolower($value)) {
+            'true', '(true)' => true,
+            'false', '(false)' => false,
+            'null', '(null)' => null,
+            default => $value,
+        };
     }
 
-    public function set($key, $value = null)
+    public function set($key, $value = null): void
     {
         if (is_array($key)) {
             foreach ($key as $k => $v) {
@@ -67,13 +60,11 @@ class Option
             }
         } else {
             $this->items->put($key, $value);
-            try {
-                DB::table('options')->updateOrInsert(
-                    ['option_name' => $key],
-                    ['option_value' => $value]
-                );
-            } catch (QueryException $e) {
-            }
+
+            DB::table('options')->updateOrInsert(
+                ['option_name' => $key],
+                ['option_value' => $value]
+            );
         }
     }
 

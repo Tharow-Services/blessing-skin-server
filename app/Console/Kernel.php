@@ -9,13 +9,14 @@ class Kernel extends ConsoleKernel
 {
     protected $commands = [
         KeysCommand::class,
+        Commands\BsCreatePlayerCommand::class,
         Commands\BsInstallCommand::class,
         Commands\BsCreateUserCommand::class,
-        Commands\OptionsCacheCommand::class,
-        Commands\PluginDisableCommand::class,
-        Commands\PluginEnableCommand::class,
+        Commands\BsOptionsCacheCommand::class,
+        Commands\BsPluginDisableCommand::class,
+        Commands\BsPluginEnableCommand::class,
         Commands\SaltRandomCommand::class,
-        Commands\UpdateCommand::class,
+        Commands\BsUpdateCommand::class,
         Commands\TextureImportCommand::class,
     ];
 }

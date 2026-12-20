@@ -243,9 +243,9 @@ class PluginManager
     /**
      * @return bool|array return `true` if succeeded, or return information if failed
      */
-    public function enable($plugin)
+    public function enable($plugin): bool|array
     {
-        /** @var Plugin|null */
+        /** @var Plugin|null $plugin */
         $plugin = is_string($plugin) ? $this->get($plugin) : $plugin;
         if (empty($plugin)) {
             return false;

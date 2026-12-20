@@ -7,9 +7,9 @@ use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Application;
 
-class OptionsCacheCommand extends Command
+class BsOptionsCacheCommand extends Command
 {
-    protected $signature = 'options:cache';
+    protected $signature = 'bs:options-cache';
 
     protected $description = 'Cache Blessing Skin options';
 

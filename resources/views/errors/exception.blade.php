@@ -4,6 +4,6 @@
 @endsection
 @section('message')
   <p>{{ $message }}</p>
-  <p>{{ nl2br(escape(trans("errors.exception.message"), "html", null, true)) }}</p>
+  <p>{{ nl2br(trans("errors.exception.message"), "html") }}</p>
 @endsection
 

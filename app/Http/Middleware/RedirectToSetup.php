@@ -20,8 +20,15 @@ class RedirectToSetup
             config(['translation-loader.translation_loaders' => []]);
         }
 
+        $currentVersion = option('version');
+
+        if (blank($currentVersion)) {
+            $currentVersion = $version;
+            option(['version' => $currentVersion]);
+        }
+
         if ($hasLock && !$request->is('setup*') && Comparator::greaterThan($version, option('version', $version))) {
-            Artisan::call('update');
+            Artisan::call('bs:update');
         }
 
         if ($hasLock || $request->is('setup*')) {
