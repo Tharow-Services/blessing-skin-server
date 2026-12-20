@@ -6,6 +6,7 @@ const POOL_SIZE = 3
 
 interface Environment {
   MY_CONTAINER: DurableObjectNamespace<LaravelAppContainer>
+  ASSETS: Fetcher
 }
 
 export class LaravelAppContainer extends DurableObject<Environment> {
@@ -120,6 +121,10 @@ export class LaravelAppContainer extends DurableObject<Environment> {
 }
 export default {
   async fetch(request: Request, environment: Environment): Promise<Response> {
+    const url = new URL(request.url)
+    if (url.pathname.startsWith('/app')) {
+      return environment.ASSETS.fetch(request)
+    }
     const containerRequest = request.clone()
     const id = Math.floor(Math.random() * POOL_SIZE).toString()
     if (env.APP_ENV === 'production') {
