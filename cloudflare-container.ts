@@ -25,13 +25,13 @@ export class LaravelAppContainer extends DurableObject<Environment> {
   }
 
   async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url)
     // Share startup across concurrent requests, including after a failed attempt.
-    this.starting ??= this.startAndWaitForPort().finally(() => {
+    this.starting ??= this.startAndWaitForPort(url.hostname).finally(() => {
       this.starting = undefined
     })
     await this.starting
 
-    const url = new URL(request.url)
     url.protocol = 'http:'
     url.host = 'container'
     const forwarded = new Request(url, request)
@@ -39,7 +39,7 @@ export class LaravelAppContainer extends DurableObject<Environment> {
     return this.ctx.container!.getTcpPort(PORT).fetch(forwarded)
   }
 
-  private async startAndWaitForPort(): Promise<void> {
+  private async startAndWaitForPort(host: String): Promise<void> {
     const container = this.ctx.container!
 
     if (!container.running) {
@@ -48,39 +48,39 @@ export class LaravelAppContainer extends DurableObject<Environment> {
         instance: 'lite',
         enableInternet: true,
         env: {
-          APP_DEBUG: env.APP_DEBUG.get(),
-          APP_ENV: env.APP_ENV.get(),
-          APP_URL: env.APP_URL.get(),
-          APP_NAME: env.APP_NAME.get(),
-          APP_KEY: env.APP_KEY.get(),
+          APP_DEBUG: env.APP_DEBUG,
+          APP_ENV: env.APP_ENV,
+          APP_URL: 'https://' + host + '/',
+          APP_NAME: env.APP_NAME,
+          APP_KEY: env.APP_KEY,
 
-          OCTANE_SERVER: env.OCTANE_SERVER.get(),
+          OCTANE_SERVER: env.OCTANE_SERVER,
 
-          CLOUDFLARE_ACCOUNT_ID: env.CLOUDFLARE_ACCOUNT_ID.get(),
-          CLOUDFLARE_API_TOKEN: env.CLOUDFLARE_API_TOKEN.get(),
+          CLOUDFLARE_ACCOUNT_ID: env.CLOUDFLARE_ACCOUNT_ID,
+          CLOUDFLARE_API_TOKEN: env.CLOUDFLARE_API_TOKEN,
 
-          DB_CONNECTION: env.DB_CONNECTION.get(),
-          CF_D1_DATABASE_ID: env.CF_D1_DATABASE_ID.get(),
+          DB_CONNECTION: env.DB_CONNECTION,
+          CF_D1_DATABASE_ID: env.CF_D1_DATABASE_ID,
 
-          MAIL_MAILER: env.MAIL_MAILER.get(),
+          MAIL_MAILER: env.MAIL_MAILER,
 
-          PWD_METHOD: env.PWD_METHOD.get(),
-          BCRYPT_ROUNDS: env.BCRYPT_ROUNDS.get(),
-          TEXTURES_DRIVER: env.TEXTURES_DRIVER.get(),
-          FILESYSTEM_DRIVER: env.FILESYSTEM_DRIVER.get(),
-          AWS_ACCESS_KEY_ID: env.AWS_ACCESS_KEY_ID.get(),
-          AWS_SECRET_ACCESS_KEY: env.AWS_SECRET_ACCESS_KEY.get(),
-          AWS_BUCKET: env.AWS_BUCKET.get(),
-          AWS_DEFAULT_REGION: env.AWS_DEFAULT_REGION.get(),
-          AWS_ENDPOINT: env.AWS_ENDPOINT.get(),
-          AWS_URL: env.AWS_URL.get(),
+          PWD_METHOD: env.PWD_METHOD,
+          BCRYPT_ROUNDS: env.BCRYPT_ROUNDS,
+          TEXTURES_DRIVER: env.TEXTURES_DRIVER,
+          FILESYSTEM_DRIVER: env.FILESYSTEM_DRIVER,
+          AWS_ACCESS_KEY_ID: env.AWS_ACCESS_KEY_ID,
+          AWS_SECRET_ACCESS_KEY: env.AWS_SECRET_ACCESS_KEY,
+          AWS_BUCKET: env.AWS_BUCKET,
+          AWS_DEFAULT_REGION: env.AWS_DEFAULT_REGION,
+          AWS_ENDPOINT: env.AWS_ENDPOINT,
+          AWS_URL: env.AWS_URL,
 
-          CLOUDFLARE_KV_NAMESPACE_ID: env.CLOUDFLARE_KV_NAMESPACE_ID.get(),
-          CLOUDFLARE_KV_PREFIX: env.CLOUDFLARE_KV_PREFIX.get(),
-          CACHE_STORE: env.CACHE_STORE.get(),
-          CACHE_DRIVER: env.CACHE_DRIVER.get(),
-          SESSION_DRIVER: env.SESSION_DRIVER.get(),
-          QUEUE_CONNECTION: env.QUEUE_CONNECTION.get(),
+          CLOUDFLARE_KV_NAMESPACE_ID: env.CLOUDFLARE_KV_NAMESPACE_ID,
+          CLOUDFLARE_KV_PREFIX: env.CLOUDFLARE_KV_PREFIX,
+          CACHE_STORE: env.CACHE_STORE,
+          CACHE_DRIVER: env.CACHE_DRIVER,
+          SESSION_DRIVER: env.SESSION_DRIVER,
+          QUEUE_CONNECTION: env.QUEUE_CONNECTION,
 
           SESSION_SECURE_COOKIE: true,
         },
