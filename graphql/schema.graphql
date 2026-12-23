@@ -1,44 +1,1833 @@
-"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
+"""
+Information about the launcher and it's contributors.
+"""
+type About {
+  contributors: [Contributor!]!
+  version: String!
+}
+
+"""
+An action to run after the install is complete.
+"""
+type Action {
+  """
+  The action to run.
+  """
+  action: ActionAction!
+
+  """
+  What to do with the original file after running the action.
+  """
+  after: String!
+
+  """
+  If this action should be run for client side use.
+  """
+  client: Boolean!
+
+  """
+  A list of `name` attributes of mods to run this action on. For `createzip` action, this is a list of mods that will be extracted and combined into a single zip. For `rename` action this will be a singular mod (in a list) to rename.
+  """
+  mod: [String!]!
+
+  """
+  The filename to save the output of the action to.
+  """
+  saveAs: String!
+
+  """
+  If this action should be run for server side use.
+  """
+  server: Boolean!
+
+  """
+  When `action` is `createzip`, this is the type of the resulting file and where it should be placed.
+  """
+  type: ActionType
+}
+
+"""
+The decomp type of this mod and where the decompressed file should be placed.
+"""
+enum ActionAction {
+  CREATE_ZIP
+  RENAME
+}
+
+"""
+The decomp type of this mod and where the decompressed file should be placed.
+"""
+enum ActionType {
+  COREMODS
+  JAR
+  MODS
+}
+
+input AddLauncherLaunchInput {
+  hash: String!
+  installMethod: LauncherInstallMethod!
+  javaVersion: LauncherJavaVersionInput!
+  version: String!
+}
+
+input AddPackActionInput {
+  action: PackLogAction!
+  packId: ID!
+  version: String!
+}
+
+input AddPackTimePlayedInput {
+  packId: ID!
+  time: Int!
+  version: String!
+}
+
+"""
+The information about the configs bundle. This can be downloaded from `${CDN_URL}/packs/${PACK_NAME}/versions/${PACK_VERSION}/Configs.zip`
+"""
+type Configs {
+  """
+  The filesize of the configs bundle.
+  """
+  filesize: Int!
+
+  """
+  The SHA1 hash of the configs bundle.
+  """
+  sha1: String!
+}
+
+"""
+A contributor to the launcher.
+"""
+type Contributor {
+  avatarUrl: String!
+  contributions: Int!
+  name: String!
+  url: String!
+}
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
 scalar DateTime
   @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
 
-"Indicates what fields are available at the top level of a query operation."
-type Query {
-  "Find a single user by an identifying attribute."
-  user(
-    "Search by primary key."
-    id: ID @eq @rules(apply: ["prohibits:email", "required_without:email"])
-
-    "Search by email address."
-    email: String
-      @eq
-      @rules(apply: ["prohibits:id", "required_without:id", "email"])
-  ): User @find
-
-  "List multiple users."
-  users(
-    "Filters by name. Accepts SQL LIKE wildcards `%` and `_`."
-    name: String @where(operator: "like")
-  ): [User!]! @paginate(defaultCount: 10)
+"""
+The decomp type of this mod and where the decompressed file should be placed.
+"""
+enum DecompType {
+  COREMODS
+  JAR
+  MODS
+  ROOT
 }
 
-"Account of a person who uses this application."
-type User {
-  "Unique primary key."
-  id: ID!
+"""
+A file/folder to be deleted.
+"""
+type Delete {
+  """
+  The base directory used for deleting files/folders.
+  """
+  base: DeleteBase!
 
-  "Non-unique name."
+  """
+  The file/folder within the base path to delete.
+  """
+  target: String!
+}
+
+"""
+The base directory used for deleting files/folders.
+"""
+enum DeleteBase {
+  ROOT
+}
+
+"""
+A list of files/folders that should be deleted when updating to this version.
+"""
+type Deletes {
+  """
+  A list of files to be deleted.
+  """
+  files: [Delete!]
+
+  """
+  A list of folders to be deleted.
+  """
+  folders: [Delete!]
+}
+
+"""
+The download type of this mod and how the `url` property should be downloaded.
+"""
+enum Download {
+  BROWSER
+  DIRECT
+  SERVER
+}
+
+"""
+Any extra arguments that should be used when launching a client instance.
+"""
+type ExtraArguments {
+  """
+  The argumenrs to apply when launching a client instance.
+  """
+  arguments: String!
+
+  """
+  If this is set, it requires that a mod with the given name be selected for install (either by the user or is defaulted to be installed). If it was not selected, this arguments should not apply.
+  """
+  depends: String
+
+  """
+  If this is set, it requires that any mod with the given group be selected for install (either by the user or is defaulted to be installed). If none were selected, this arguments should not apply.
+  """
+  dependsGroup: String
+}
+
+"""
+Where a mod archive should be extracted to.
+"""
+enum ExtractTo {
+  ROOT
+}
+
+"""
+A version of the Fabric modloader.
+"""
+type FabricLoaderVersion {
+  build: String!
+  clientJson: String!
+  createdAt: DateTime!
+  id: ID!
+  serverJson: String!
+  stable: Boolean!
+  updatedAt: DateTime
+  version: String!
+}
+
+"""
+"""
+input FabricLoaderVersionsOrderBy {
+  """
+  The direction to order by
+  """
+  direction: FabricLoaderVersionsOrderByDirection = DESC
+
+  """
+  The field to order by
+  """
+  field: FabricLoaderVersionsOrderByField = CREATED_AT
+}
+
+"""
+The direction in which to sort the results by.
+"""
+enum FabricLoaderVersionsOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+How to order the results.
+"""
+enum FabricLoaderVersionsOrderByField {
+  CREATED_AT
+}
+
+"""
+A version of the Forge modloader.
+"""
+type ForgeVersion {
+  clientSha1Hash: String
+  clientSize: Int
+  createdAt: DateTime
+  id: ID!
+  installerSha1Hash: String
+  installerSize: Int
+  minecraft: String!
+  rawVersion: String
+  recommended: Boolean!
+  serverSha1Hash: String
+  serverSize: Int
+  universalSha1Hash: String
+  universalSize: Int
+  version: String!
+}
+
+"""
+"""
+input ForgeVersionsOrderBy {
+  """
+  The direction to order by
+  """
+  direction: ForgeVersionsOrderByDirection = DESC
+
+  """
+  The field to order by
+  """
+  field: ForgeVersionsOrderByField = CREATED_AT
+}
+
+"""
+The direction in which to sort the results by.
+"""
+enum ForgeVersionsOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+How to order the results.
+"""
+enum ForgeVersionsOrderByField {
+  CREATED_AT
+}
+
+"""
+The version of Java needed to run.
+"""
+type Java {
+  max: Int!
+}
+
+"""
+A version of Minecraft.
+"""
+type JavaRuntime {
+  id: ID!
+  name: String!
+  os: JavaRuntimeOS!
+  sha1Hash: String!
+  size: Int!
+  url: String!
+  version: String!
+}
+
+"""
+The OS for a Java Runtime.
+"""
+enum JavaRuntimeOS {
+  linux
+  linux_arm
+  linux_arm64
+  linux_i386
+  mac_os
+  mac_os_arm64
+  windows_arm64
+  windows_x64
+  windows_x86
+}
+
+"""
+A file to be saved between updates.
+"""
+type KeepFiles {
+  """
+  The base directory used for saving files.
+  """
+  base: KeepFilesBase!
+
+  """
+  The file within the base path to keep.
+  """
+  target: String!
+}
+
+"""
+The base directory used for saving files between updates.
+"""
+enum KeepFilesBase {
+  CONFIG
+  ROOT
+}
+
+"""
+The install method of the launcher.
+"""
+enum LauncherInstallMethod {
+  LINUX_AUR
+  LINUX_AUR_BIN
+  LINUX_DEB
+  LINUX_FLATPAK
+  LINUX_JAR
+  LINUX_RPM
+  LINUX_SOURCE
+  LINUX_UNKNOWN
+  MAC_APP
+  MAC_JAR
+  MAC_SOURCE
+  MAC_UNKNOWN
+  WINDOWS_JAR
+  WINDOWS_PORTABLE
+  WINDOWS_SETUP
+  WINDOWS_SOURCE
+  WINDOWS_UNKNOWN
+}
+
+input LauncherJavaVersionInput {
+  bitness: Int!
+  majorVersion: String!
+  raw: String!
+  usingJreDir: Boolean!
+}
+
+"""
+The definition for a modpack result.
+"""
+type LauncherModPackResult {
+  iconUrl: String
+  id: ID!
+  name: String!
+  platform: ModPackPlatformType!
+  sort: Float
+  summary: String!
+  updated: String!
+  url: String!
+}
+
+"""
+A version of the LegacyFabric modloader.
+"""
+type LegacyFabricLoaderVersion {
+  build: String!
+  clientJson: String!
+  createdAt: DateTime
+  id: ID!
+  serverJson: String!
+  stable: Boolean!
+  updatedAt: DateTime
+  version: String!
+}
+
+"""
+"""
+input LegacyFabricLoaderVersionsOrderBy {
+  """
+  The direction to order by
+  """
+  direction: LegacyFabricLoaderVersionsOrderByDirection = DESC
+
+  """
+  The field to order by
+  """
+  field: LegacyFabricLoaderVersionsOrderByField = CREATED_AT
+}
+
+"""
+The direction in which to sort the results by.
+"""
+enum LegacyFabricLoaderVersionsOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+How to order the results.
+"""
+enum LegacyFabricLoaderVersionsOrderByField {
+  CREATED_AT
+}
+
+"""
+A library to be installed and loaded into the classpath when launching an instance.
+"""
+type Library {
+  """
+  If this is set, it requires that a mod with the given name be selected for install (either by the user or is defaulted to be installed). If it was not selected, this library should not be downloaded.
+  """
+  depends: String
+
+  """
+  If this is set, it requires that any mod with the given group be selected for install (either by the user or is defaulted to be installed). If none were selected, this library should not be downloaded.
+  """
+  dependsGroup: String
+
+  """
+  The download type of this library and how the `url` property should be downloaded.
+  """
+  download: Download!
+
+  """
+  The filename of this library. This can differ from the filename in the url.
+  """
+  file: String!
+
+  """
+  The filesize of the file.
+  """
+  filesize: Int!
+
+  """
+  If this library should be forced to download regardless of if it already exists and has the correct hash.
+  """
+  force: Boolean!
+
+  """
+  The MD5 hash of the file.
+  """
+  md5: String!
+
+  """
+  The path of the library that the file should be downloaded to and added to the classpath on the client side.
+  """
+  path: String
+
+  """
+  The path of the library that the file should be downloaded to and added to the classpath on the client side.
+  """
+  server: String
+
+  """
+  The url of this library. In the case of `download` property being `SERVER`, this **MAY** be a partial url which should be added to the end of a compatible ATLauncher cdn.
+  """
+  url: String!
+}
+
+"""
+The definition for a mod loader.
+"""
+type Loader {
+  """
+  If the user can choose the version of the mod loader they want.
+  """
+  choose: Boolean!
+
+  """
+  The classname of the loader for use in ATLauncher.
+  """
+  className: String!
+
+  """
+  Metadata for the mod loader.
+  """
+  metadata: LoaderMetadata
+
+  """
+  The type of mod loader to install and use.
+  """
+  type: String!
+}
+
+"""
+The definition for a pack version.
+"""
+type LoaderMetadata {
+  """
+  The SHA1 hash of the installer.
+  """
+  installerSha1: String
+
+  """
+  The filesize of the installer.
+  """
+  installerSize: Int
+
+  """
+  The specific version of Fabric/Quilt loader to install.
+  """
+  loader: String
+
+  """
+  The Minecraft version this mod loader is for.
+  """
+  minecraft: String!
+
+  """
+  The raw version of the mod loader to use. This is only used for Forge when they prefix the Minecraft versions onto some of their versions.
+  """
+  rawVersion: String
+
+  """
+  The version of the mod loader to use.
+  """
+  version: String
+
+  """
+  The specific version of Yarn mappings to install.
+  """
+  yarn: String
+}
+
+"""
+The loaders and versions for a version of Minecraft.
+"""
+type LoaderVersions {
+  fabric: [FabricLoaderVersion!]!
+  forge: [ForgeVersion!]!
+  legacyfabric: [LegacyFabricLoaderVersion!]!
+  minecraftVersion: String!
+  neoforge: [NeoForgeVersion!]!
+  paper: [PaperVersion!]!
+  purpur: [PurpurMCBuild!]!
+  quilt: [QuiltLoaderVersion!]!
+}
+
+input LoginInput {
+  """
+  Your email address
+  """
+  email: String
+
+  """
+  Your password
+  """
+  password: String!
+
+  """
+  Your username
+  """
+  username: String
+}
+
+"""
+The result of a login.
+"""
+type LoginResult {
+  accessToken: String
+  message: String
+  refreshToken: String
+  success: Boolean!
+}
+
+"""
+The main class used when launching an instance of this pack version. Shouldn't be used when combined with a `loader`.
+"""
+type MainClass {
+  """
+  If this is set, it requires that a mod with the given name be selected for install (either by the user or is defaulted to be installed). If it was not selected, this main class should not apply.
+  """
+  depends: String
+
+  """
+  If this is set, it requires that any mod with the given group be selected for install (either by the user or is defaulted to be installed). If none were selected, this main class should not apply.
+  """
+  dependsGroup: String
+
+  """
+  The main class used when launching an instance of this pack version. Shouldn't be used when combined with a `loader`.
+  """
+  mainClass: String!
+}
+
+"""
+Messages that should be shown to the user when installing/updating.
+"""
+type Messages {
+  """
+  The message to show at the start of an install.
+  """
+  install: String
+
+  """
+  The message to show at the start of an update.
+  """
+  update: String
+}
+
+"""
+A version of Minecraft.
+"""
+type MinecraftVersion {
+  createdAt: DateTime!
+  hasServer: Boolean!
+  id: ID!
+  sha1Hash: String!
+  size: Int!
+  type: MinecraftVersionType!
+  updatedAt: DateTime
+  url: String!
+  version: String!
+}
+
+"""
+The type Minecraft version.
+"""
+enum MinecraftVersionType {
+  experiment
+  old_alpha
+  old_beta
+  release
+  snapshot
+}
+
+"""
+The definition for a mod.
+"""
+type Mod {
+  """
+  The authors of this mod.
+  """
+  authors: [String!]
+
+  """
+  If this mod should be downloaded and installed for client side use.
+  """
+  client: Boolean!
+
+  """
+  The key of the colour in the root `colours` property that should be applied to this mod.
+  """
+  colour: String
+
+  """
+  The file that was within the decompressed archive that should be placed where `decompType` defines.
+  """
+  decompFile: String
+
+  """
+  The decomp type of this mod and where the decompressed file should be placed.
+  """
+  decompType: DecompType
+
+  """
+  The dependencies of this mod. If this mod is installed (either by default by being non optional, or being optional and selected by the user), then the list of names of mods in this property should also be installed.
+  """
+  depends: [String!]
+
+  """
+  The description of the mod.
+  """
+  description: String!
+
+  """
+  The link to a donation page for the mod.
+  """
+  donation: String
+
+  """
+  The download type of this mod and how the `url` property should be downloaded.
+  """
+  download: Download!
+
+  """
+  The folder inside the zip of this mod that should be extracted out (as set by `extractTo`).
+  """
+  extractFolder: String
+
+  """
+  This defines that the mod download should be extracted to the location given. Can be optionally combined with `extractFolder` to extract a specific folder out of the archive.
+  """
+  extractTo: ExtractTo
+
+  """
+  The filename of this mod. This can differ from the filename in the url. Note that `filePrefix`, if it is defined, should be prefixed to any final filename.
+  """
+  file: String!
+
+  """
+  A prefix that should be applied to the start of the `file` attribute.
+  """
+  filePrefix: String
+
+  """
+  The filesize of the file.
+  """
+  filesize: Int
+
+  """
+  If this mod should be forced to download regardless of if it already exists and has the correct hash.
+  """
+  force: Boolean!
+
+  """
+  The group that this mod belongs to. Only one mod within a group can be selected.
+  """
+  group: String
+
+  """
+  If the mod should be hidden from view of the user installing it. Most commonly used with `depends` and `library` properties.
+  """
+  hidden: Boolean!
+
+  """
+  If this mod is a library. These mods should only be installed if it's a dependant mod (meaning another mod which has this mods name in their `depends` property) and that mod was selected (or is default seleted or non optional).
+  """
+  library: Boolean!
+
+  """
+  When an optional mod is selected/deselected, all mods that have this `linked` attribute set to the name of that mod should also be selected/deselected to match the linked mod.
+  """
+  linked: String
+
+  """
+  The MD5 hash of the file.
+  """
+  md5: String
+
+  """
+  The name of this mod.
+  """
   name: String!
 
-  "Unique email address."
+  """
+  If this mod is optional for client side installs and the user must select it for it to be downloaded and used.
+  """
+  optional: Boolean!
+
+  """
+  If this mod is recommended to be installed. This applies only to optional mods.
+  """
+  recommended: Boolean!
+
+  """
+  If this mod should be selected by default if it is an optional mod.
+  """
+  selected: Boolean!
+
+  """
+  If this mod should be downloaded and installed for server side use.
+  """
+  server: Boolean!
+
+  """
+  The download type for the server mod. Used only when `serverSeparate` is true.
+  """
+  serverDownload: Download
+
+  """
+  The filename of the server file. Used only when `serverSeparate` is true.
+  """
+  serverFile: String
+
+  """
+  The MD5 hash of the server file. Used only when `serverSeparate` is true.
+  """
+  serverMd5: String
+
+  """
+  If this mod is optional for server side installs and the user must select it for it to be downloaded and used.
+  """
+  serverOptional: Boolean
+
+  """
+  If this mod has a separate download when building a server. If true then see `serverUrl`, `serverType`, `serverFile`, `serverDownload` and `serverMd5` properties
+  """
+  serverSeparate: Boolean
+
+  """
+  The type of server version of the mod. Used only when `serverSeparate` is true.
+  """
+  serverType: Type
+
+  """
+  The url of server version of the mod. Used only when `serverSeparate` is true.
+  """
+  serverUrl: String
+
+  """
+  The type of mod this is. This dictates how and where the mod file needs to be installed.
+  """
+  type: Type!
+
+  """
+  The url of this mod. In the case of `download` property being `SERVER`, this **MAY** be a partial url which should be added to the end of a compatible ATLauncher cdn.
+  """
+  url: String!
+
+  """
+  The version of this mod.
+  """
+  version: String!
+
+  """
+  The key of the warning in the root `warnings` property that should be shown to the user (with a Yes/No option) when selecting this optional mod. The mod should be unselected if the user selects the No option.
+  """
+  warning: String
+
+  """
+  The link to the website for the mod.
+  """
+  website: String!
+}
+
+"""
+Which platform the modpack is on.
+"""
+enum ModPackPlatformType {
+  ATLAUNCHER
+  CURSEFORGE
+  FTB
+  MODRINTH
+  TECHNIC
+}
+
+type Mutation {
+  addLauncherLaunch(input: AddLauncherLaunchInput!): Boolean!
+  addPackAction(input: AddPackActionInput!): Boolean!
+  addPackTimePlayed(input: AddPackTimePlayedInput!): Boolean!
+  login(input: LoginInput!): LoginResult!
+  refreshAccessToken(input: RefreshAccessTokenInput!): RefreshAccessTokenResult!
+}
+
+"""
+A version of the NeoForge modloader.
+"""
+type NeoForgeVersion {
+  createdAt: DateTime
+  id: ID!
+  minecraft: String!
+  rawVersion: String
+  recommended: Boolean!
+  version: String!
+}
+
+"""
+"""
+input NeoForgeVersionsOrderBy {
+  """
+  The direction to order by
+  """
+  direction: NeoForgeVersionsOrderByDirection = DESC
+
+  """
+  The field to order by
+  """
+  field: NeoForgeVersionsOrderByField = CREATED_AT
+}
+
+"""
+The direction in which to sort the results by.
+"""
+enum NeoForgeVersionsOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+How to order the results.
+"""
+enum NeoForgeVersionsOrderByField {
+  CREATED_AT
+}
+
+"""
+A news item.
+"""
+type News @all {
+  content: String!
+  createdAt: DateTime!
+  id: ID!
+  imageUrl: String
+  title: String!
+  type: NewsType!
+  updatedAt: DateTime
+  url: String
+}
+
+"""
+The type of news item (admin, general, servers or minecraft).
+"""
+enum NewsType {
+  admin
+  general
+  minecraft
+  servers
+}
+
+"""
+A pack on the platform.
+"""
+type Pack {
+  canCreateServers: Boolean!
+  canPublish: Boolean!
+  configSizeLimit: Int!
+  createdAt: DateTime!
+  description: String
+
+  """
+  Get a dev version for a pack
+  """
+  devVersion(
+    """
+    The dev version of the pack
+    """
+    name: String!
+  ): PackVersion
+
+  """
+  Development versions for this pack
+  """
+  devVersions(
+    first: Int!
+    orderBy: PackDevVersionsOrderBy
+    skip: Int = 0
+  ): [PackVersion!]
+  devVersionsCount: Int!
+  discordInviteUrl: String
+  fileSizeLimit: Int!
+  hasDiscordImage: Boolean!
+  id: ID!
+  isEnabled: Boolean!
+  isFeatured: Boolean!
+  isLoggingEnabled: Boolean!
+  isTest: Boolean!
+  isTweetingUpdatesEnabled: Boolean!
+  isTweetingUpdatesToBothAccountsEnabled: Boolean!
+  latestVersion: PackVersion
+  multiplier: Int!
+  name: String!
+  position: Int!
+  safeName: String!
+  showOnWebsite: Boolean!
+  showTwitchStreams: Boolean!
+  showYoutubeVideos: Boolean!
+  supportUrl: String
+  type: PackType!
+  updatedAt: DateTime
+
+  """
+  Users who admin this pack
+  """
+  users(first: Int!, skip: Int = 0): [User!]!
+
+  """
+  Get a version for a pack
+  """
+  version(
+    """
+    The version of the pack
+    """
+    version: String!
+  ): PackVersion
+
+  """
+  Published versions for this pack
+  """
+  versions(
+    first: Int!
+    orderBy: PackVersionsOrderBy
+    skip: Int = 0
+  ): [PackVersion!]
+  versionsCount: Int!
+  websiteUrl: String
+}
+
+"""
+"""
+input PackDevVersionsOrderBy {
+  """
+  The direction to order by
+  """
+  direction: PackDevVersionsOrderByDirection = DESC
+
+  """
+  The field to order by
+  """
+  field: PackDevVersionsOrderByField = UPDATED_AT
+}
+
+"""
+The type of pack (public or private).
+"""
+enum PackDevVersionsOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+The type of pack (public or private).
+"""
+enum PackDevVersionsOrderByField {
+  CREATED_AT
+  ID
+  PUBLISHED_AT
+  UPDATED_AT
+}
+
+"""
+A pack, either by it's Id or it's safe name
+"""
+input PackInput {
+  """
+  The packs id
+  """
+  id: Int
+
+  """
+  The packs safe name
+  """
+  safeName: String
+}
+
+"""
+The status of a user.
+"""
+enum PackLogAction {
+  install
+  play
+  server
+  update
+}
+
+"""
+The type of pack (public or private).
+"""
+enum PackType {
+  private
+  public
+  semipublic
+}
+
+"""
+A version for a pack.
+"""
+type PackVersion {
+  canUpdate: Boolean
+  changelog: String
+  createdAt: DateTime!
+  hash: String
+  healthStatus: Int!
+  id: ID!
+  isDevelopment: Boolean
+  isRecommended: Boolean
+
+  """
+  The pack definition
+  """
+  json: PackVersionJson
+  minecraftVersion: String
+  name: String
+  pack: Pack!
+  publishedAt: DateTime
+
+  """
+  The pack definition as a raw json string
+  """
+  rawJson: String
+  updatedAt: DateTime
+  version: String
+}
+
+"""
+The definition for a pack version.
+"""
+type PackVersionJson {
+  """
+  A list of actions that should be run after the installation is complete.
+  """
+  actions: [Action!]
+
+  """
+  If set, all downloaded mod files should be either all uppercased (if value is `upper`) or all lowercased (if value is `lower`).
+  """
+  caseAllFiles: String
+
+  """
+  A map of colours for mods.
+  """
+  colours: String
+
+  """
+  Details of the configuration archive for this pack.
+  """
+  configs: Configs!
+
+  """
+  A list of files/folders that should be deleted when updating to this version.
+  """
+  deletes: Deletes
+
+  """
+  If an installed instance of this pack version should allow adding/reinstalling/updating mods from mod repositories (CurseForge or Modrinth).
+  """
+  enableCurseIntegration: Boolean!
+
+  """
+  If an installed instance of this pack version should allow editing the mods.
+  """
+  enableEditingMods: Boolean!
+
+  """
+  Any extra arguments that should be used when launching a client instance.
+  """
+  extraArguments: ExtraArguments
+
+  """
+  The version of Java needed to run.
+  """
+  java: Java
+
+  """
+  A list of files that should be kept when updating to this version.
+  """
+  keep: [KeepFiles!]
+
+  """
+  A list of libraries that should be downloaded and installed. This should not be used when `loader` is defined.
+  """
+  libraries: [Library!]
+
+  """
+  The mod loader that should be installed.
+  """
+  loader: Loader
+
+  """
+  The main class used when launching an instance of this pack version. Shouldn't be used when combined with a `loader`.
+  """
+  mainClass: MainClass
+
+  """
+  The recommended memory (in MB) that should be used when launching an instance of this pack version.
+  """
+  memory: Int
+
+  """
+  Messages that should be shown to the user when installing/updating.
+  """
+  messages: Messages
+
+  """
+  The Minecraft version.
+  """
+  minecraft: String!
+
+  """
+  The mods to install.
+  """
+  mods: [Mod!]!
+
+  """
+  If there are no config files.
+  """
+  noConfigs: Boolean
+
+  """
+  The recommended permgen/metaspace (in MB) that should be used when launching an instance of this pack version.
+  """
+  permgen: Int
+
+  """
+  Any extra arguments that should be used when launching a server instance.
+  """
+  serverArguments: String
+
+  """
+  The version.
+  """
+  version: String!
+
+  """
+  A map of warnings that should be shown to the user when mods with a `warning` property are selected.
+  """
+  warnings: String
+}
+
+"""
+"""
+input PackVersionsOrderBy {
+  """
+  The direction to order by
+  """
+  direction: PackVersionsOrderByDirection = DESC
+
+  """
+  The field to order by
+  """
+  field: PackVersionsOrderByField = PUBLISHED_AT
+}
+
+"""
+The type of pack (public or private).
+"""
+enum PackVersionsOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+The type of pack (public or private).
+"""
+enum PackVersionsOrderByField {
+  CREATED_AT
+  ID
+  PUBLISHED_AT
+  UPDATED_AT
+}
+
+"""
+"""
+input PacksOrderBy {
+  """
+  The direction to order by
+  """
+  direction: PacksOrderByDirection = ASC
+
+  """
+  The field to order by
+  """
+  field: PacksOrderByField = POSITION
+}
+
+"""
+The type of pack (public or private).
+"""
+enum PacksOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+The type of pack (public or private).
+"""
+enum PacksOrderByField {
+  CREATED_AT
+  ID
+  POSITION
+  UPDATED_AT
+}
+
+"""
+A Paper Version.
+"""
+type PaperVersion {
+  build: Int!
+  channel: String!
+  createdAt: DateTime!
+  downloadUrl: String!
+  filename: String!
+  id: ID!
+  promoted: Boolean!
+  sha256: String!
+}
+
+"""
+A Purpur Version.
+"""
+type PurpurMCBuild {
+  build: Int!
+  id: ID!
+}
+
+"""
+A Purpur Version.
+"""
+type PurpurVersion {
+  build: Int!
+  createdAt: DateTime!
+  downloadUrl: String!
+  filename: String!
+  id: ID!
+  md5: String!
+}
+
+type Query {
+  """
+  Get information about the launcher and it's contributors.
+  """
+  about: About!
+
+  """
+  News items for the launcher
+  """
+  adminNews(first: Int!, skip: Int = 0): [News!]! @find
+
+  """
+  Get a specific version of the Fabric modloader
+  """
+  fabricLoaderVersion(
+    """
+    The Minecraft version
+    """
+    minecraftVersion: String!
+
+    """
+    The version number
+    """
+    version: String!
+  ): FabricLoaderVersion @find
+
+  """
+  Versions of the Fabric modloader
+  """
+  fabricLoaderVersions(
+    first: Int!
+    orderBy: FabricLoaderVersionsOrderBy
+    skip: Int = 0
+  ): [FabricLoaderVersion!]! @find
+
+  """
+  Get a specific version of the Forge modloader
+  """
+  forgeVersion(
+    """
+    The version number
+    """
+    version: String!
+  ): ForgeVersion
+
+  """
+  Versions of the Forge modloader
+  """
+  forgeVersions(
+    first: Int!
+
+    """
+    The Minecraft version to get Forge versions for.
+    """
+    minecraft: String
+    orderBy: ForgeVersionsOrderBy
+    skip: Int = 0
+  ): [ForgeVersion!]!
+
+  """
+  General news items
+  """
+  generalNews(first: Int!, skip: Int = 0): [News!]!
+
+  """
+  Java runtimes for the given OS.
+  """
+  javaRuntimes(os: JavaRuntimeOS!): [JavaRuntime!]!
+
+  """
+  Get a specific version of the Legacy Fabric modloader
+  """
+  legacyFabricLoaderVersion(
+    """
+    The Minecraft version
+    """
+    minecraftVersion: String!
+
+    """
+    The version number
+    """
+    version: String!
+  ): LegacyFabricLoaderVersion
+
+  """
+  Versions of the Legacy Fabric modloader
+  """
+  legacyFabricLoaderVersions(
+    first: Int!
+    orderBy: LegacyFabricLoaderVersionsOrderBy
+    skip: Int = 0
+  ): [LegacyFabricLoaderVersion!]!
+
+  """
+  Loader versions for a specific version of Minecraft
+  """
+  loaderVersions(minecraftVersion: String!): LoaderVersions!
+
+  """
+  Get your information as a logged in user
+  """
+  me: User
+
+  """
+  Minecraft Java news items, ordered by publication date
+  """
+  minecraftNews(first: Int!, skip: Int = 0): [News!]!
+
+  """
+  Get a specific version of Minecraft.
+  """
+  minecraftVersion(
+    """
+    The Minecraft version.
+    """
+    version: String!
+  ): MinecraftVersion
+
+  """
+  Versions of Minecraft.
+  """
+  minecraftVersions(
+    """
+    The types of Minecraft versions to get.
+    """
+    types: [MinecraftVersionType!] = [release]
+  ): [MinecraftVersion!]!
+
+  """
+  Get a specific version of the NeoForge modloader
+  """
+  neoForgeVersion(
+    """
+    The version number
+    """
+    version: String!
+  ): NeoForgeVersion
+
+  """
+  Versions of the NeoForge modloader
+  """
+  neoForgeVersions(
+    first: Int!
+
+    """
+    The Minecraft version to get NeoForge versions for.
+    """
+    minecraft: String
+    orderBy: NeoForgeVersionsOrderBy
+    skip: Int = 0
+  ): [NeoForgeVersion!]!
+
+  """
+  Get a pack in the system
+  """
+  pack(
+    """
+    The pack
+    """
+    pack: PackInput!
+  ): Pack
+
+  """
+  Get a version of a pack in the system
+  """
+  packVersion(
+    """
+    The pack
+    """
+    pack: PackInput!
+
+    """
+    The version in the pack
+    """
+    version: String!
+  ): PackVersion
+
+  """
+  Packs in the system
+  """
+  packs(first: Int!, orderBy: PacksOrderBy, skip: Int = 0): [Pack!]!
+
+  """
+  Get a specific version of the Paper modloader
+  """
+  paperVersion(
+    """
+    The build number
+    """
+    build: Int!
+
+    """
+    The Minecraft version to get Paper versions for.
+    """
+    minecraft: String!
+  ): PaperVersion
+
+  """
+  Versions of the Paper modloader
+  """
+  paperVersions(
+    """
+    The Minecraft version to get Paper versions for.
+    """
+    minecraft: String
+  ): [PaperVersion!]!
+
+  """
+  Get a specific version of the Purpur modloader
+  """
+  purpurVersion(
+    """
+    The build number
+    """
+    build: Int!
+
+    """
+    The Minecraft version to get Purpur versions for.
+    """
+    minecraft: String!
+  ): PurpurVersion
+
+  """
+  Versions of the Purpur modloader
+  """
+  purpurVersions(
+    """
+    The Minecraft version to get Purpur versions for.
+    """
+    minecraft: String
+  ): [PurpurMCBuild!]!
+
+  """
+  Get a specific version of the Quilt modloader
+  """
+  quiltLoaderVersion(
+    """
+    The Minecraft version
+    """
+    minecraftVersion: String!
+
+    """
+    The version number
+    """
+    version: String!
+  ): QuiltLoaderVersion
+
+  """
+  Versions of the Quilt modloader
+  """
+  quiltLoaderVersions(
+    first: Int!
+    orderBy: QuiltLoaderVersionsOrderBy
+    skip: Int = 0
+  ): [QuiltLoaderVersion!]!
+
+  """
+  Get information about your rate limiting as well as cost of your query.
+  """
+  rateLimit: RateLimit
+
+  """
+  Search for packs in the system
+  """
+  searchPacks(
+    """
+    The field to search in
+    """
+    field: SearchPacksField = NAME
+    first: Int!
+    orderBy: PacksOrderBy
+
+    """
+    The query to search for
+    """
+    query: String!
+    skip: Int = 0
+  ): [Pack!]!
+
+  """
+  Minecraft servers in the system
+  """
+  servers(first: Int!, skip: Int = 0): [Server!]!
+
+  """
+  Servers for a given pack
+  """
+  serversForPack(packId: String!, platform: ServerPackPlatform!): [Server!]!
+
+  """
+  Get featured packs across multiple platforms
+  """
+  unifiedModPackHome: [LauncherModPackResult!]!
+
+  """
+  Search for modpacks across multiple platforms
+  """
+  unifiedModPackSearch(
+    """
+    The query to search for
+    """
+    query: String!
+  ): [LauncherModPackResult!]!
+
+  """
+  Users in the system. Only accessible to platform admins.
+  """
+  users(first: Int!, orderBy: UsersOrderBy, skip: Int = 0): [User!]!
+}
+
+"""
+A version of the Quilt modloader.
+"""
+type QuiltLoaderVersion {
+  build: String!
+  clientJson: String!
+  createdAt: DateTime
+  id: ID!
+  serverJson: String!
+  stable: Boolean!
+  updatedAt: DateTime
+  version: String!
+}
+
+"""
+"""
+input QuiltLoaderVersionsOrderBy {
+  """
+  The direction to order by
+  """
+  direction: QuiltLoaderVersionsOrderByDirection = DESC
+
+  """
+  The field to order by
+  """
+  field: QuiltLoaderVersionsOrderByField = CREATED_AT
+}
+
+"""
+The direction in which to sort the results by.
+"""
+enum QuiltLoaderVersionsOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+How to order the results.
+"""
+enum QuiltLoaderVersionsOrderByField {
+  CREATED_AT
+}
+
+"""
+The rate limit information.
+"""
+type RateLimit {
+  cost: Int
+  limit: Int
+  queryLimit: Int
+  remaining: Int
+  resetsIn: Int
+}
+
+input RefreshAccessTokenInput {
+  """
+  The refresh token
+  """
+  refreshToken: String!
+}
+
+"""
+The result of a refreshAccessToken call.
+"""
+type RefreshAccessTokenResult {
+  accessToken: String
+  message: String
+  refreshToken: String
+  success: Boolean!
+}
+
+"""
+Which field to search on.
+"""
+enum SearchPacksField {
+  DESCRIPTION
+  NAME
+}
+
+"""
+A Minecraft server.
+"""
+type Server {
+  bannerUrl: String
+  countryCode: String
+  createdAt: DateTime!
+  description: String!
+  host: String!
+  id: ID!
+  isFeatured: Boolean!
+  isOnline: Boolean!
+  language: String!
+  motd: String
+  name: String!
+  onlinePlayers: Int!
+
+  """
+  The packs that can connect to this server.
+  """
+  packs: [ServerPack!]!
+  port: Int!
+  position: Int!
+  safeName: String!
+  shortDescription: String!
+  shouldShowOnLauncher: Boolean!
+  updatedAt: DateTime
+  websiteUrl: String
+}
+
+"""
+A pack that can connect to a server.
+"""
+type ServerPack {
+  id: String
+  platform: ServerPackPlatform!
+  version: String!
+}
+
+"""
+The platform of the pack.
+"""
+enum ServerPackPlatform {
+  ATLAUNCHER
+  CURSEFORGE
+  MODRINTH
+  VANILLA
+}
+
+"""
+The type of mod this is. This dictates how and where the mod file needs to be installed.
+"""
+enum Type {
+  DEPENDENCY
+  EXTRACT
+  FORGE
+  MODS
+  RESOURCEPACK
+}
+
+"""
+A user on the platform.
+"""
+type User {
+  apiToken: String!
+  discordUserId: String
   email: String!
+  id: ID!
+  mustChangePassword: Boolean!
+  newsLastRead: DateTime!
 
-  "When the email was verified."
-  email_verified_at: DateTime
+  """
+  Packs this user is an admin of
+  """
+  packs(first: Int!, orderBy: PacksOrderBy, skip: Int = 0): [Pack!]!
+  settings: [UserSettings!]!
+  status: UserStatus!
+  topAdmin: Boolean!
+  username: String!
+}
 
-  "When the account was created."
-  created_at: DateTime!
+"""
+A users settings.
+"""
+type UserSettings {
+  collapseMenu: Boolean!
+  editorTheme: String!
+  muteAudio: Boolean!
+}
 
-  "When the account was last updated."
-  updated_at: DateTime!
+"""
+The status of a user.
+"""
+enum UserStatus {
+  active
+  banned
+}
+
+"""
+"""
+input UsersOrderBy {
+  """
+  The direction to order by
+  """
+  direction: UsersOrderByDirection = ASC
+
+  """
+  The field to order by
+  """
+  field: UsersOrderByField = ID
+}
+
+"""
+The type of pack (public or private).
+"""
+enum UsersOrderByDirection {
+  ASC
+  DESC
+}
+
+"""
+The type of pack (public or private).
+"""
+enum UsersOrderByField {
+  ID
 }

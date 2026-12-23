@@ -7,7 +7,7 @@ use Illuminate\Console\Command;
 
 class BsPluginDisableCommand extends Command
 {
-    protected $signature = 'bs:plugin:disable {name}';
+    protected $signature = 'bs:plugin-disable {name}';
 
     protected $description = 'Disable a plugin';
 

@@ -7,7 +7,7 @@ use Illuminate\Console\Command;
 
 class BsPluginEnableCommand extends Command
 {
-    protected $signature = 'bs:plugin:enable {name}';
+    protected $signature = 'bs:plugin-enable {name}';
 
     protected $description = 'Enable a plugin';
 

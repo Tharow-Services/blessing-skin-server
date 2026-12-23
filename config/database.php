@@ -42,11 +42,21 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
-        // sqlite file
+        // Standard Sqlite database
         'file' => [
             'driver' => 'sqlite',
             'url' => null,
             'database' => env('DB_DATABASE', storage_path('database.db')),
+        ],
+
+        // Used for Launcher metadata
+        // Should only be updated via php artisan launcher:update-metadata
+        'launcher-metadata' => [
+            'driver' => 'sqlite',
+            'url' => null,
+            'database' => base_path('launcher-metadata.db'),
+            'foreign_key_constraints' => true,
+            'readonly' => !config('app.debug'),
         ],
 
         'sqlite' => [

@@ -6,7 +6,6 @@ use App\Models\Player;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
-use Throwable;
 
 class BsCreatePlayerCommand extends Command
 {
@@ -14,9 +13,6 @@ class BsCreatePlayerCommand extends Command
 
     protected $description = 'Create a player';
 
-    /**
-     * @throws Throwable
-     */
     public function handle(): void
     {
         $user = User::findOrFail($this->argument('uid'));
@@ -25,6 +21,6 @@ class BsCreatePlayerCommand extends Command
         $player->tid_skin = $this->argument('skin');
         $player->tid_cape = $this->argument('cape');
         $player->name = $this->argument('name');
-        $player->saveOrFail();
+        $player->save();
     }
 }

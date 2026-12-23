@@ -15,7 +15,7 @@
             @if ($errors->any())
               <div class="alert alert-danger m-3">
                 <i class="icon fas fa-exclamation-triangle"></i>
-                {!! dump($errors) !!}
+                  {!! $errors->first() !!}
               </div>
             @elseif (Session::pull("success"))
               <div class="alert alert-success m-3">

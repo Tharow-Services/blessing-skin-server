@@ -29,7 +29,7 @@
     "ntanduy/cloudflare-d1-database": "^0.11.0",
     "nunomaduro/collision": "8.9.6",
     "nunomaduro/termwind": "^2.0",
-    "nuwave/lighthouse": "^6.74",
+    "nuwave/lighthouse": "^6.79",
     "spatie/laravel-ignition": "^2.0",
     "spatie/laravel-translation-loader": "^2.7",
     "symfony/process": "^7.0",
@@ -41,14 +41,15 @@
     "barryvdh/laravel-ide-helper": "^3.8",
     "fakerphp/faker": "^1.24",
     "friendsofphp/php-cs-fixer": "^3.0",
+    "hiqdev/hoa-compiler": "^1.0.1",
     "laravel/browser-kit-testing": "^7.0",
     "laravel/tinker": "^3.2",
+    "mll-lab/laravel-graphiql": "^4.2",
     "mockery/mockery": "^1.4",
     "phpunit/phpunit": "^13.0",
+    "sanmai/hoa-protocol": "^1.17",
     "symfony/css-selector": "^6.2",
-    "symfony/dom-crawler": "^6.2",
-    "hiqdev/hoa-compiler": "^1.0.1",
-    "sanmai/hoa-protocol": "^1.17"
+    "symfony/dom-crawler": "^6.2"
   },
   "autoload": {
     "psr-4": {
@@ -85,7 +86,10 @@
     "laravel": {
       "providers": [
         "Lorisleiva\\LaravelSearchString\\ServiceProvider",
-        "Blessing\\FilterServiceProvider"
+        "Blessing\\FilterServiceProvider",
+        "Nuwave\\Lighthouse\\LighthouseServiceProvider",
+        "Nuwave\\Lighthouse\\PaginationPaginationServiceProvider",
+        "Nuwave\\Lighthouse\\ValidationValidationServiceProvider"
       ],
       "dont-discover": [
         "laravel/socialite"

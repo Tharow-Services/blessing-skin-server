@@ -13,7 +13,7 @@ class BsOptionsCacheCommand extends Command
 
     protected $description = 'Cache Blessing Skin options';
 
-    public function handle(Filesystem $filesystem, Application $app)
+    public function handle(Filesystem $filesystem, Application $app): void
     {
         $path = storage_path('options.php');
         $filesystem->delete($path);

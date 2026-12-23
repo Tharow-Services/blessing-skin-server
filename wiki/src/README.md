@@ -17,6 +17,8 @@ features:
 
 # Blessing Skin Server Handbook
 
+This manual is for 6.1.0+ releases as created by Tharow Services LLC
+
 ## Available Manuals
 
 - Blessing Skin
