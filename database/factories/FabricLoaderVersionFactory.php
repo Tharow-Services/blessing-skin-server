@@ -20,9 +20,10 @@ class FabricLoaderVersionFactory extends Factory
             'clientJson' => $this->faker->words(),
             'serverJson' => $this->faker->words(),
             'stable' => $this->faker->boolean(),
-            'version' => $this->faker->word(),
+            'version' => $this->faker->semver(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
+            'legacy' => $this->faker->boolean(),
         ];
     }
 }

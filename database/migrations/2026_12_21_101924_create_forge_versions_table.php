@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('universalSha1Hash')->nullable();
             $table->integer('universalSize')->nullable();
             $table->string('version');
+            $table->boolean('legacy');
             $table->timestamps();//
         });
     }

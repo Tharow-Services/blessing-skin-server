@@ -16,6 +16,7 @@ class ForgeVersion extends Model
     {
         return [
             'recommended' => 'boolean',
+            'legacy' => 'boolean',
         ];
     }
 }

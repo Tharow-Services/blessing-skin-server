@@ -18,5 +18,7 @@ class Kernel extends ConsoleKernel
         Commands\SaltRandomCommand::class,
         Commands\BsUpdateCommand::class,
         Commands\TextureImportCommand::class,
+        Commands\TantalumCreateNewsCommand::class,
+        Commands\TantalumUpdateContributorsCommand::class,
     ];
 }

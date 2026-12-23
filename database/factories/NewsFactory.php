@@ -15,14 +15,20 @@ class NewsFactory extends Factory
     public function definition(): array
     {
         return [
-            'content' => $this->faker->word(),
+            'content' => $this->faker->randomHtml(5,5),
             'imageUrl' => $this->faker->imageUrl(),
-            'title' => $this->faker->word(),
-            'url' => $this->faker->url(),
+            'title' => $this->faker->words(3, true),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-            'type' => NewsType::General,
+            'type' => $this->faker->randomElement(NewsType::cases()),
             'user_id' => User::factory(),
         ];
+    }
+
+    public function configure(): static
+    {
+        return $this->afterCreating(function (News $news) {
+            $news->url = url('/news/' . $news->id);
+        });
     }
 }

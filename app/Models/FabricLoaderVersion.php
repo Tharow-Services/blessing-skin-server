@@ -18,6 +18,7 @@ class FabricLoaderVersion extends Model
             'clientJson' => 'array',
             'serverJson' => 'array',
             'stable' => 'boolean',
+            'legacy' => 'boolean',
         ];
     }
 }

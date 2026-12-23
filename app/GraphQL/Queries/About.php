@@ -5,10 +5,11 @@ namespace App\GraphQL\Queries;
 final readonly class About
 {
     /** @param  array{}  $args */
-    public function __invoke(null $_, array $args)
+    public function __invoke(null $_, array $args): array
     {
         return [
             'version' => config('app.version'),
-            'contributors' => config('contributors'),];
+            'contributors' => config('contributors')
+        ];
     }
 }

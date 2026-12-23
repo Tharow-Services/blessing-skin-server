@@ -16,6 +16,7 @@ return new class extends Migration {
             $table->json('serverJson');
             $table->boolean('stable');
             $table->string('version');
+            $table->boolean('legacy');
             $table->timestamps();
         });
     }

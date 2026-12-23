@@ -857,11 +857,13 @@ enum ModPackPlatformType {
 }
 
 type Mutation {
-  addLauncherLaunch(input: AddLauncherLaunchInput!): Boolean!
-  addPackAction(input: AddPackActionInput!): Boolean!
-  addPackTimePlayed(input: AddPackTimePlayedInput!): Boolean!
-  login(input: LoginInput!): LoginResult!
-  refreshAccessToken(input: RefreshAccessTokenInput!): RefreshAccessTokenResult!
+  addLauncherLaunch(input: AddLauncherLaunchInput!): Boolean! @mock
+  addPackAction(input: AddPackActionInput!): Boolean! @mock
+  addPackTimePlayed(input: AddPackTimePlayedInput!): Boolean! @mock
+  login(input: LoginInput!): LoginResult! @mock
+  refreshAccessToken(
+    input: RefreshAccessTokenInput!
+  ): RefreshAccessTokenResult! @mock
 }
 
 """
@@ -908,14 +910,14 @@ enum NeoForgeVersionsOrderByField {
 """
 A news item.
 """
-type News @all {
+type News {
   content: String!
-  createdAt: DateTime!
+  createdAt: DateTime! @rename(attribute: "created_at")
   id: ID!
   imageUrl: String
   title: String!
   type: NewsType!
-  updatedAt: DateTime
+  updatedAt: DateTime @rename(attribute: "updated_at")
   url: String
 }
 
@@ -1325,7 +1327,9 @@ type Query {
   """
   News items for the launcher
   """
-  adminNews(first: Int!, skip: Int = 0): [News!]! @find
+  adminNews(first: Int! @limit, skip: Int = 0): [News!]!
+    @all
+    @where(key: "type", value: "admin")
 
   """
   Get a specific version of the Fabric modloader
@@ -1359,7 +1363,7 @@ type Query {
     The version number
     """
     version: String!
-  ): ForgeVersion
+  ): ForgeVersion @find
 
   """
   Versions of the Forge modloader
@@ -1373,17 +1377,19 @@ type Query {
     minecraft: String
     orderBy: ForgeVersionsOrderBy
     skip: Int = 0
-  ): [ForgeVersion!]!
+  ): [ForgeVersion!]! @find
 
   """
   General news items
   """
-  generalNews(first: Int!, skip: Int = 0): [News!]!
+  generalNews(first: Int! @limit, skip: Int = 0): [News!]!
+    @all
+    @where(key: "type", value: "general")
 
   """
   Java runtimes for the given OS.
   """
-  javaRuntimes(os: JavaRuntimeOS!): [JavaRuntime!]!
+  javaRuntimes(os: JavaRuntimeOS!): [JavaRuntime!]! @all
 
   """
   Get a specific version of the Legacy Fabric modloader
@@ -1398,7 +1404,7 @@ type Query {
     The version number
     """
     version: String!
-  ): LegacyFabricLoaderVersion
+  ): LegacyFabricLoaderVersion @find(model: "App\\FabricLoaderVersion")
 
   """
   Versions of the Legacy Fabric modloader
@@ -1407,7 +1413,7 @@ type Query {
     first: Int!
     orderBy: LegacyFabricLoaderVersionsOrderBy
     skip: Int = 0
-  ): [LegacyFabricLoaderVersion!]!
+  ): [LegacyFabricLoaderVersion!]! @find(model: "App\\FabricLoaderVersion")
 
   """
   Loader versions for a specific version of Minecraft
@@ -1417,12 +1423,14 @@ type Query {
   """
   Get your information as a logged in user
   """
-  me: User
+  me: User @first
 
   """
   Minecraft Java news items, ordered by publication date
   """
-  minecraftNews(first: Int!, skip: Int = 0): [News!]!
+  minecraftNews(first: Int! @limit, skip: Int = 0): [News!]!
+    @all
+    @where(key: "type", value: "general")
 
   """
   Get a specific version of Minecraft.
@@ -1432,7 +1440,7 @@ type Query {
     The Minecraft version.
     """
     version: String!
-  ): MinecraftVersion
+  ): MinecraftVersion @find
 
   """
   Versions of Minecraft.
@@ -1442,7 +1450,7 @@ type Query {
     The types of Minecraft versions to get.
     """
     types: [MinecraftVersionType!] = [release]
-  ): [MinecraftVersion!]!
+  ): [MinecraftVersion!]! @all
 
   """
   Get a specific version of the NeoForge modloader
@@ -1452,7 +1460,7 @@ type Query {
     The version number
     """
     version: String!
-  ): NeoForgeVersion
+  ): NeoForgeVersion @find
 
   """
   Versions of the NeoForge modloader
@@ -1466,7 +1474,7 @@ type Query {
     minecraft: String
     orderBy: NeoForgeVersionsOrderBy
     skip: Int = 0
-  ): [NeoForgeVersion!]!
+  ): [NeoForgeVersion!]! @find
 
   """
   Get a pack in the system
@@ -1476,7 +1484,7 @@ type Query {
     The pack
     """
     pack: PackInput!
-  ): Pack
+  ): Pack @mock
 
   """
   Get a version of a pack in the system
@@ -1491,12 +1499,12 @@ type Query {
     The version in the pack
     """
     version: String!
-  ): PackVersion
+  ): PackVersion @mock
 
   """
   Packs in the system
   """
-  packs(first: Int!, orderBy: PacksOrderBy, skip: Int = 0): [Pack!]!
+  packs(first: Int!, orderBy: PacksOrderBy, skip: Int = 0): [Pack!]! @mock
 
   """
   Get a specific version of the Paper modloader
@@ -1511,7 +1519,7 @@ type Query {
     The Minecraft version to get Paper versions for.
     """
     minecraft: String!
-  ): PaperVersion
+  ): PaperVersion @find
 
   """
   Versions of the Paper modloader
@@ -1521,7 +1529,7 @@ type Query {
     The Minecraft version to get Paper versions for.
     """
     minecraft: String
-  ): [PaperVersion!]!
+  ): [PaperVersion!]! @find
 
   """
   Get a specific version of the Purpur modloader
@@ -1536,7 +1544,7 @@ type Query {
     The Minecraft version to get Purpur versions for.
     """
     minecraft: String!
-  ): PurpurVersion
+  ): PurpurVersion @find
 
   """
   Versions of the Purpur modloader
@@ -1546,7 +1554,7 @@ type Query {
     The Minecraft version to get Purpur versions for.
     """
     minecraft: String
-  ): [PurpurMCBuild!]!
+  ): [PurpurVersion!]! @find
 
   """
   Get a specific version of the Quilt modloader
@@ -1561,7 +1569,7 @@ type Query {
     The version number
     """
     version: String!
-  ): QuiltLoaderVersion
+  ): QuiltLoaderVersion @find
 
   """
   Versions of the Quilt modloader
@@ -1570,7 +1578,7 @@ type Query {
     first: Int!
     orderBy: QuiltLoaderVersionsOrderBy
     skip: Int = 0
-  ): [QuiltLoaderVersion!]!
+  ): [QuiltLoaderVersion!]! @find
 
   """
   Get information about your rate limiting as well as cost of your query.
@@ -1593,17 +1601,18 @@ type Query {
     """
     query: String!
     skip: Int = 0
-  ): [Pack!]!
+  ): [Pack!]! @mock
 
   """
   Minecraft servers in the system
   """
-  servers(first: Int!, skip: Int = 0): [Server!]!
+  servers(first: Int!, skip: Int = 0): [Server!]! @mock
 
   """
   Servers for a given pack
   """
   serversForPack(packId: String!, platform: ServerPackPlatform!): [Server!]!
+    @mock
 
   """
   Get featured packs across multiple platforms
@@ -1623,7 +1632,7 @@ type Query {
   """
   Users in the system. Only accessible to platform admins.
   """
-  users(first: Int!, orderBy: UsersOrderBy, skip: Int = 0): [User!]!
+  users(first: Int!, orderBy: UsersOrderBy, skip: Int = 0): [User!]! @find
 }
 
 """

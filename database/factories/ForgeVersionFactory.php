@@ -28,6 +28,7 @@ class ForgeVersionFactory extends Factory{
             'version' => $this->faker->word(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
+            'legacy' => $this->faker->boolean(),
         ];
     }
 }
